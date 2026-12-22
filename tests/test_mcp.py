@@ -50,7 +50,8 @@ def test_kopsavilkums(klients):
     atbilde = riks(klients, "noverojumu_kopsavilkums", dienas=365)
     assert atbilde["apmeklejumu_skaits"] == sum(s["apmeklejumu_skaits"] for s in atbilde["pa_sugam"]) == 19
     assert {"suga": "alnis", "apmeklejumu_skaits": 2, "dzivnieku_skaits": 3} in atbilde["pa_sugam"]
-    assert len(atbilde["aktivakas_stundas"]) == 3
+    stundas = [s["apmeklejumu_skaits"] for s in atbilde["aktivakas_stundas"]]
+    assert len(stundas) >= 3 and stundas == sorted(stundas, reverse=True)   # vienāds skaits: rāda visas stundas
     assert atbilde["gaida_parbaudi"] == 3
 
 

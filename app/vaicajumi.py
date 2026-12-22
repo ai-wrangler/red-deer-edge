@@ -3,6 +3,7 @@
 Šīs funkcijas lieto gan lapas, gan MCP rīki, tāpēc Claude un lapa vienmēr rāda vienus un tos pašus datus.
 Vērtības SQL vaicājumos nonāk tikai kā parametri (%(nosaukums)s), nekad kā salīmēts teksts.
 """
+import re
 from contextlib import contextmanager
 
 from .db import pool
@@ -20,7 +21,7 @@ APMEKLEJUMS = """
 BEZ_ZIMEM = "translate(lower({}), 'āčēģīķļņšūž', 'acegiklnsuz')"
 # Pirms katra vārda ir atstarpe, tāpēc var meklēt tikai vārdu sākumos: „āpsis” neatrod „lapsa”.
 MEKLEJAMAIS = BEZ_ZIMEM.format(
-    """' ' || concat_ws(' ', a.suga, a.klase, k.nosaukums, k.kods, a.piezime, 'nr. ' || b.numurs,
+    """' ' || concat_ws(' ', a.suga, a.klase, k.nosaukums, k.kods, 'nr. ' || b.numurs,
        CASE a.suga WHEN 'staltbriedis' THEN 'briedis' WHEN 'mežacūka' THEN 'cūka' END)""")
 
 
@@ -45,9 +46,11 @@ def varda_sakums(vards):
 def apmeklejumu_saraksts(teksts=None, kamera=None, suga=None, statuss=None, dienas=None, limits=100):
     """Apmeklējumi, jaunākie vispirms. Katrs filtrs ir neobligāts."""
     nosacijumi, vertibas = ["true"], {"limits": limits}
-    for nr, vards in enumerate((teksts or "").split()):
+    for nr, vards in enumerate((teksts or "").replace(".", " ").split()):      # arī „Nr.12” ir divi vārdi
         nosacijumi.append(f"{MEKLEJAMAIS} LIKE '%% ' || {BEZ_ZIMEM.format(f'%(vards{nr})s')} || '%%'")
-        vertibas[f"vards{nr}"] = vards[:varda_sakums(vards)]
+        sakums = vards[:varda_sakums(vards)]
+        # Zīmes % un _ vaicājumā LIKE nozīmē „jebkas”, tāpēc priekšā liek \\ un meklē pašu zīmi.
+        vertibas[f"vards{nr}"] = re.sub(r"([\\%_])", r"\\\1", sakums)
     if kamera:
         nosacijumi.append("(k.kods ILIKE %(kamera)s OR k.nosaukums ILIKE %(kamera)s)")
         vertibas["kamera"] = f"%{kamera}%"
@@ -132,7 +135,9 @@ def kopsavilkums(dienas=30):
         stundas = c.execute(f"""
             SELECT extract(hour FROM laiks AT TIME ZONE 'Europe/Riga')::int AS stunda, count(*) AS apmeklejumi
             FROM apmeklejumi WHERE {periods}
-            GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 3""", {"dienas": dienas}).fetchall()
+            GROUP BY 1 ORDER BY 2 DESC FETCH FIRST 3 ROWS WITH TIES""", {"dienas": dienas}).fetchall()
+    # WITH TIES: ja vairākām stundām ir vienāds skaits, rāda visas, nevis nejauši izvēlētas.
+    stundas.sort(key=lambda s: (-s["apmeklejumi"], s["stunda"]))
     return {**kopa, "sugas": sugas, "stundas": stundas}
 
 

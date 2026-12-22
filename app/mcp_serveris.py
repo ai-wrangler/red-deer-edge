@@ -23,7 +23,7 @@ RIKI = [
     {"nosaukums": "atrast_apmeklejumus", "apraksts": "dzīvnieki un laiks"},
     {"nosaukums": "brieza_kartite", "apraksts": "viens bullis"},
     {"nosaukums": "kameru_stavoklis", "apraksts": "baterija, signāls"},
-    {"nosaukums": "noverojumu_kopsavilkums", "apraksts": "kopskati"},
+    {"nosaukums": "noverojumu_kopsavilkums", "apraksts": "pārskats par periodu"},
 ]
 LASA = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 
@@ -35,7 +35,8 @@ NEPARBAUDITS = "vēl nav pārbaudīts"
 # Vārda sākums bez garumzīmēm → suga datubāzē. Latviešu vārdiem mainās galotne, bet sākums paliek.
 # Mežacūkai vajag piecus burtus, jo ar „meza” sākas arī kameras nosaukums „Meža pļava”.
 SUGU_SAKUMI = {
-    "stal": "staltbriedis", "brie": "staltbriedis", "bull": "staltbriedis", "gov": "staltbriedis", "tel": "staltbriedis",
+    "stal": "staltbriedis", "brie": "staltbriedis", "bull": "staltbriedis", "gov": "staltbriedis",
+    "tels": "staltbriedis", "teli": "staltbriedis", "tela": "staltbriedis", "telu": "staltbriedis",
     "stir": "stirna", "aln": "alnis", "mezac": "mežacūka", "cuk": "mežacūka",
     "laps": "lapsa", "jeno": "jenotsuns", "cit": "cits",
 }
@@ -119,7 +120,7 @@ def _atbilde(riks, argumenti, ierakstu_skaits, atbilde):
 @mcp.tool(annotations=LASA)
 def atrast_apmeklejumus(
     kamera: Annotated[str | None, Field(max_length=100, description="Kameras kods vai nosaukums, piemēram, RDE-01 vai Ozolu barotava")] = None,
-    suga: Annotated[str | None, Field(max_length=100, description="Dzīvnieku suga, piemēram, mežacūka")] = None,
+    suga: Annotated[str | None, Field(max_length=100, description="Viena dzīvnieku suga, piemēram, mežacūka; katrai sugai izsauc atsevišķi")] = None,
     dienas: Annotated[int | None, Field(ge=1, le=365, description="Tikai pēdējās tik dienas, no 1 līdz 365")] = None,
 ) -> dict:
     """Lieto, ja jautā, kādi dzīvnieki, kad, cik reizes vai pie kuras kameras ir bijuši. Par konkrētu bulli ar numuru lieto brieza_kartite."""

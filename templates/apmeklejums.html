@@ -20,7 +20,7 @@
     {% if a|jautajums %}
     <section class="jautajums">
       <h2>{{ a|jautajums }}</h2>
-      <p>{% if a.drosiba is not none %}Kamera ir droša tikai par {{ a.drosiba }} %. {% endif %}
+      <p>{% if a.drosiba is not none %}MI drošība ir tikai {{ a.drosiba }} %. {% endif %}
         {% if a.bullis %}Salīdzini ragus ar <a href="/briedis/{{ a.bullis }}">brieža kartīti</a>.{% else %}Apskati attēlu un izlem.{% endif %}</p>
       <div class="pogas">
         <form method="post" action="/apmeklejums/{{ a.id }}/apstiprinat"><button class="poga poga-galvena" type="submit">Apstiprināt</button></form>

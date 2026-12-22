@@ -66,6 +66,12 @@ def test_teksta_meklesana_tikai_vardu_sakumos(klients):
     assert sarakstam(klients, teksts="lapsu")
 
 
+def test_teksta_meklesana_ar_ipasam_zimem(klients):
+    assert sarakstam(klients, teksts="%") == sarakstam(klients, teksts="_") == set()
+    assert sarakstam(klients, teksts="Nr.12") == sarakstam(klients, teksts="Nr. 12") != set()
+    assert sarakstam(klients, teksts="stirna") == sarakstam(klients, suga="stirna")   # piezīmes neskata
+
+
 def test_pievienots_apmeklejums_ir_redzams(klients):
     jaunais = pievieno(klients, **BULLIS)
     a = vaicajumi.apmeklejums(jaunais)

@@ -22,7 +22,7 @@ PERIODI = [("1", "24 stundas"), ("7", "7 dienas"), ("30", "30 dienas")]
 JAUTAJUMI = ["Kad un kur pēdējoreiz redzēts bullis Nr. 12?",
              "Kurai kamerai jāmaina baterija?",
              "Cik reizes pie Ozolu barotavas bijušas mežacūkas?",
-             "Kādi dzīvnieki šonedēļ redzēti visbiežāk un kurās stundās?"]
+             "Kādi dzīvnieki pēdējās 30 dienās redzēti visbiežāk?"]
 
 
 @asynccontextmanager

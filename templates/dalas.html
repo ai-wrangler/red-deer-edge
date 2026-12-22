@@ -39,4 +39,4 @@
 {% endmacro %}
 
 {# 1 reize, 2 reizes, 11 reizes, 21 reize #}
-{% macro reizes(skaits) %}{{ skaits }} {{ "reize" if skaits % 10 == 1 and skaits % 100 != 11 else "reizes" }}{% endmacro %}
+{% macro reizes(skaits) %}{{ skaits }} {{ "reižu" if skaits == 0 else "reize" if skaits % 10 == 1 and skaits % 100 != 11 else "reizes" }}{% endmacro %}
