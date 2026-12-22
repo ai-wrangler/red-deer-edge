@@ -32,9 +32,10 @@ Galvenais aģents pats uzrakstīja datubāzi, sākumdatus un SQL vaicājumus. Ta
 
 ### 4. Pārbaude
 
-- 106 automātiskie testi pārbauda noteikumus, lapas un MCP rīkus. GitHub Actions tos palaiž pēc katra `git push`.
+- 107 automātiskie testi pārbauda noteikumus, lapas un MCP rīkus. GitHub Actions tos palaiž pēc katra `git push`.
 - Atsevišķs pārbaudes skripts savā datorā un publicētajā adresē izgāja cauri prasībām O1–O5: lapas, filtri, nederīga forma, neesošas adreses un četri MCP rīki.
 - Serveri pārstartējot, pievienotais apmeklējums saglabājās. Pārtraucot savienojumu ar datubāzi, lapa parādīja saprotamu tekstu, nevis kļūdu.
+- Cits MI aģents projektu pārbaudīja no malas: noklonēja repozitoriju, izpildīja README soļus un salīdzināja MCP atbildes ar lapu. Pēc tā laboja meklēšanu un valodas kļūdas.
 - Visas lapas apskatītas telefona (390 × 844) un datora (1280 × 880) izmērā.
 
 ## MI kļūdas: kas bija nepareizi, kā to pamanīja un kā izlaboja
@@ -50,9 +51,10 @@ Galvenais aģents pats uzrakstīja datubāzi, sākumdatus un SQL vaicājumus. Ta
 | 7 | Meklējot „āpsis”, atrada lapsu, jo „āps” ir vārda „lapsa” vidū | Pārbaudot dzīvniekus, kuru datos nav | Meklē tikai vārdu sākumos; pievienots tests |
 | 8 | Datorā uz pogas bija „Pievienotapmeklējumu” bez atstarpes, un planšetes izmērā attēls aizsedza daļu jautājuma | Apskatot ekrānuzņēmumus 1280 un 820 pikseļu platumā | Izlabota poga un kartītes izkārtojums (`static/stils.css`) |
 | 9 | Pirmajā slaidu variantā attēls bija tik augsts, ka teksts palika zem pogām | Automātiska izmēru pārbaude un ekrānuzņēmumi | Attēls ir zemāks, virsraksts blakus tam (`docs/prezentacija.html`) |
-| 10 | README solīja, ka testiem pietiek ar komandu `python -m pytest`. Īstenībā testi bez `DATABASE_URL` nestartē | Salīdzinot tekstu ar failu `tests/conftest.py` | README papildināts ar pilnu komandu |
+| 10 | Meklējot „stirna”, lapa rādīja 3 apmeklējumus, bet Claude atbildēja, ka ir 2. Lapa meklēja arī piezīmēs, un vienā bija teksts „Var būt arī stirna” | Pārbaudot no malas un salīdzinot lapu ar MCP rīka atbildi | Meklēšana piezīmes vairs neskata; pievienots tests |
+| 11 | README solīja, ka testiem pietiek ar komandu `python -m pytest`. Īstenībā testi bez `DATABASE_URL` nestartē | Salīdzinot tekstu ar failu `tests/conftest.py` | README papildināts ar pilnu komandu |
 
-**Kļūda, ko pamanīju es pats:** [JURIS: ieraksti vienu piemēru saviem vārdiem: kas bija nepareizi, kā tu to ieraudzīji un ko lūdzi izlabot]
+**Kļūda, ko pamanīju es pats.** Kad MI vajadzēja apskatīt kursa vietni, tas pieteikšanās logu atvēra pārlūkā manā datorā, bet man rokās bija tikai telefons. Uzrakstīju: „I can't access computer right now. I'm doing this from phone only.” MI pārgāja uz pārlūku, ko var vadīt no telefona.
 
 ## Kas ņemts no lektora parauga „Plaukts”
 

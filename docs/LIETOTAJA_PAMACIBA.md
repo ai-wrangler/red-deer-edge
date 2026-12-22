@@ -25,8 +25,8 @@ MI drošība rāda, cik pārliecināts ir kameras mākslīgais intelekts (MI):
 
 | Drošība | Ko tas nozīmē |
 |---|---|
-| 90 % un vairāk, „augsta” | Kamera ir droša par rezultātu |
-| 80–89 %, „vidēja” | Kamera ir diezgan droša |
+| 90 % un vairāk, „augsta” | Kamera ir pārliecināta par rezultātu |
+| 80–89 %, „vidēja” | Kamera ir diezgan pārliecināta |
 | zem 80 %, „zema” | Kamera šaubās, tāpēc lapa jautā tev |
 | „Ierakstīja cilvēks” | Apmeklējumu pievienoja cilvēks, nevis kamera |
 

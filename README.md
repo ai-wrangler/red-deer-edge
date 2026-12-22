@@ -10,7 +10,7 @@ Kursa „Mākslīgā intelekta pamati (MI programmatūras izstrādē)” noslēg
 ## Ko var darīt
 
 - Apskatīt, kādi dzīvnieki, kad un pie kuras kameras ir bijuši; meklēt un filtrēt.
-- Pārbaudīt rezultātus, par kuriem kameras MI nav droša: apstiprināt vai labot.
+- Pārbaudīt rezultātus, par kuriem kameras MI nav drošs: apstiprināt vai labot.
 - Pievienot savu novērojumu.
 - Apskatīt buļļu kartītes ar orientējošu CIC diapazonu un kameru stāvokli.
 - Pajautāt Claude, piemēram: „Kad un kur pēdējoreiz redzēts bullis Nr. 12?”
@@ -33,7 +33,13 @@ pip install -r requirements.txt
 copy .env.example .env             # macOS un Linux: cp .env.example .env
 ```
 
-Failā `.env` ieraksti savas datubāzes adresi `DATABASE_URL`, tad palaid:
+Izveido tukšu datubāzi, piemēram, ar komandu `createdb red_deer_edge`, un failā `.env` ieraksti tās adresi:
+
+```
+DATABASE_URL=postgresql://LIETOTAJS:PAROLE@localhost:5432/red_deer_edge
+```
+
+Tad palaid:
 
 ```bash
 uvicorn app.main:app --reload      # http://127.0.0.1:8000

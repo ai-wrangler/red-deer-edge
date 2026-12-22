@@ -69,7 +69,7 @@ kameras 1 ───── daudzi apmeklejumi daudzi ───── 0 vai 1 brie
 | `suga` | teksts | `staltbriedis`, `stirna`, `alnis`, `mežacūka`, `lapsa`, `jenotsuns` vai `cits` |
 | `klase` | teksts | Tikai staltbriedim: `pieaudzis bullis`, `jauns bullis`, `govs` vai `teļš` |
 | `skaits` | skaitlis | Cik dzīvnieku, 1–50 |
-| `drosiba` | skaitlis | Cik procentu droša ir kameras MI, 0–100; cilvēka ierakstam tukšs |
+| `drosiba` | skaitlis | Kameras MI drošība procentos, 0–100; cilvēka ierakstam tukšs |
 | `statuss` | teksts | Vai rezultāts ir pārbaudīts; skati nākamo nodaļu |
 | `temperatura` | skaitlis | Gaisa temperatūra °C, no −45 līdz 45, drīkst būt tukša |
 | `piezime` | teksts | Brīvs teksts līdz 300 rakstzīmēm |
@@ -98,7 +98,7 @@ Tāpēc restarts datus nepievieno, nemaina un nedzēš. Ja startē divi serveri 
 |---|---|---|
 | `GENERATED ALWAYS AS IDENTITY` | Pati piešķir nākamo `id` | `AUTO_INCREMENT` |
 | `timestamptz` | Precīzs brīdis; datubāze to glabā UTC laikā | `TIMESTAMP` |
-| `ILIKE` | Meklē, neskatoties uz lielajiem un mazajiem burtiem | `LIKE` |
+| `ILIKE` | Meklē, nešķirojot lielos un mazos burtus | `LIKE` |
 | `count(*) FILTER (WHERE …)` | Saskaita tikai rindas, kas atbilst nosacījumam | `SUM(nosacījums)` |
 | `RETURNING id` | `INSERT` uzreiz atgriež jaunās rindas `id` | `LAST_INSERT_ID()` |
 
@@ -157,7 +157,7 @@ Datubāzei ir arī savi ierobežojumi (`CHECK` un `UNIQUE`), piemēram, skaitam,
 
 Filtri ir adreses daļa, un tiem ir vienādi nosaukumi lapā un JSON. Piemēram, `/?kamera=RDE-02&suga=stirna&dienas=7` rāda stirnas, ko kamera RDE-02 redzējusi pēdējās 7 dienās, bet `/api/apmeklejumi?kamera=RDE-02&suga=stirna&dienas=7` atgriež to pašu kā JSON. Filtram `dienas` der vērtības 1, 7 un 30. Nezināmu filtra vērtību serveris neņem vērā. JSON adreses datus tikai lasa.
 
-Meklēšana skatās sugu, klasi, kameras nosaukumu un kodu, buļļa numuru un piezīmi. No katra vārda tā ņem sākumu, 3 līdz 5 burtus bez garumzīmēm, jo latviešu vārdiem mainās galotnes. Kodus un numurus, piemēram, RDE-02, tā meklē pilnus. Tāpēc „mezacuka” atrod mežacūkas, un „barotavas” atrod „Ozolu barotava”.
+Meklēšana skatās sugu, klasi, kameras nosaukumu un kodu un buļļa numuru; piezīmes tā neskata. No katra vārda tā ņem sākumu, 3 līdz 5 burtus bez garumzīmēm, jo latviešu vārdiem mainās galotnes. Kodus un numurus, piemēram, RDE-02, tā meklē pilnus. Tāpēc „mezacuka” atrod mežacūkas, un „barotavas” atrod „Ozolu barotava”.
 
 Ja kaut kas neizdodas, lapa parāda saprotamu tekstu, bet JSON adreses atbild ar laukiem `kods` un `kluda`:
 

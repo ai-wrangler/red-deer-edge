@@ -1,10 +1,10 @@
 # Shared contract: Red Deer Edge build (read all of it first)
 
-- Repository: `/home/claude/red-deer-edge`. Full specification: `/home/claude/proto/Red_Deer_Edge_build_prompt.md` (its rules apply; where it and this file differ, this file wins).
-- Drawn screens to follow: `/home/claude/work/Red_Deer_Edge_screens_phone.jpg`, `/home/claude/work/Red_Deer_Edge_screen_computer.jpg`; their HTML source with exact sizes and colours: `/home/claude/design/project/*.dc.html`.
-- Python: `/home/claude/proto/.venv/bin/python` (3.13, every package already installed, pytest and httpx too). Do not install anything.
-- Postgres is running: `postgresql://rde@127.0.0.1:5433/<database>`. Use only the database named in your task. First-run data appears by itself at start-up.
-- Run the app: `cd /home/claude/red-deer-edge && DATABASE_URL=postgresql://rde@127.0.0.1:5433/<database> /home/claude/proto/.venv/bin/python -m uvicorn app.main:app --port <your port>`. Stop only the processes that you started, by their process id.
+- Repository: `<red-deer-edge>`. Full specification: `<Red_Deer_Edge_build_prompt.md>` (its rules apply; where it and this file differ, this file wins).
+- Drawn screens to follow: `<Red_Deer_Edge_screens_phone.jpg>`, `<Red_Deer_Edge_screen_computer.jpg>`; their HTML source with exact sizes and colours: `<*.dc.html>`.
+- Python: `<python>` (3.13, every package already installed, pytest and httpx too). Do not install anything.
+- Postgres is running: `postgresql://<testu datubāze>/<database>`. Use only the database named in your task. First-run data appears by itself at start-up.
+- Run the app: `cd <red-deer-edge> && DATABASE_URL=postgresql://<testu datubāze>/<database> <python> -m uvicorn app.main:app --port <your port>`. Stop only the processes that you started, by their process id.
 
 ## Working together
 - Several agents work in the same folder at the same time. Write ONLY the files that your task lists. If you need a change in someone else's file, say so in your report.
