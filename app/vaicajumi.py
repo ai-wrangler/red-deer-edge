@@ -20,7 +20,7 @@ APMEKLEJUMS = """
 BEZ_ZIMEM = "translate(lower({}), 'āčēģīķļņšūž', 'acegiklnsuz')"
 MEKLEJAMAIS = BEZ_ZIMEM.format(
     """concat_ws(' ', a.suga, a.klase, k.nosaukums, k.kods, a.piezime,
-       CASE WHEN a.suga = 'staltbriedis' THEN 'brieži' END, 'nr. ' || b.numurs)""")
+       'nr. ' || b.numurs)""")
 
 
 @contextmanager
@@ -31,15 +31,20 @@ def lasit():
         yield c
 
 
+def varda_sakums(vards):
+    """Cik burtus meklēt. Latviešu vārdiem mainās galotnes, tāpēc pēdējos divus burtus izlaiž:
+    „cūkas” meklē kā „cūk”, „mežacūkas” kā „mežac”. Vismaz 3 un ne vairāk kā 5 burti."""
+    return max(3, min(5, len(vards) - 2))
+
+
 # ---------- lasīšana ----------
 
 def apmeklejumu_saraksts(teksts=None, kamera=None, suga=None, statuss=None, dienas=None, limits=100):
     """Apmeklējumi, jaunākie vispirms. Katrs filtrs ir neobligāts."""
     nosacijumi, vertibas = ["true"], {"limits": limits}
-    # Latviešu vārdiem mainās galotnes, tāpēc no katra vārda meklē tikai pirmos piecus burtus.
     for nr, vards in enumerate((teksts or "").split()):
         nosacijumi.append(f"{MEKLEJAMAIS} LIKE '%%' || {BEZ_ZIMEM.format(f'%(vards{nr})s')} || '%%'")
-        vertibas[f"vards{nr}"] = vards[:5]
+        vertibas[f"vards{nr}"] = vards[:varda_sakums(vards)]
     if kamera:
         nosacijumi.append("(k.kods ILIKE %(kamera)s OR k.nosaukums ILIKE %(kamera)s)")
         vertibas["kamera"] = f"%{kamera}%"
