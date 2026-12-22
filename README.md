@@ -19,7 +19,7 @@ Kursa „Mākslīgā intelekta pamati (MI programmatūras izstrādē)” noslēg
 
 - [Tehniskais apraksts](docs/TEHNISKAIS_APRAKSTS.md)
 - [Lietotāja pamācība](docs/LIETOTAJA_PAMACIBA.md)
-- [Prezentācija](docs/prezentacija.html) (atver pārlūkā)
+- [Prezentācija PDF formātā](docs/prezentacija.pdf); tas pats HTML formātā ir failā `docs/prezentacija.html`
 - [Uzvedņu žurnāls](uzvednes.md)
 
 ## Palaišana savā datorā

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Deer Edge: prezentācija</title>
+<!-- Atver šo failu pārlūkā. Bultiņas, atstarpe, Home un End pārslēdz slaidus. Drukājot katrs slaids ir savā lapā. -->
+<style>
+/* Fonti ir projekta mapē. Ja pārlūks tos neielādē, tekstu rāda sistēmas fonts. */
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; src: url("../static/fonti/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; src: url("../static/fonti/barlow-semi-condensed-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../static/fonti/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../static/fonti/ibm-plex-sans-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; src: url("../static/fonti/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; src: url("../static/fonti/ibm-plex-sans-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url("../static/fonti/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url("../static/fonti/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+
+:root {
+  color-scheme: light;
+  --bg:#EEF0EA; --surface:#FBFCF8; --surface-2:#E3E7DE; --ink:#141C18; --ink-2:#47544D;
+  --rule:#C9D0C6; --rule-strong:#6E7B73; --primary:#1E4A39; --on-primary:#FFFFFF;
+  --attn:#AD3F0C; --attn-bg:#FBE6DA; --frame:#0B0F0D; --frame-ink:#E8EDE6;
+  --virsraksti: "Barlow Semi Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --teksts: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+/* Viss mērogojas līdzi ekrānam: 1rem ir 20 px, ja ekrāns ir 1280×720. */
+html { font-size: min(1.5625vw, 2.7778vh); background: var(--bg); }
+* { box-sizing: border-box; margin: 0; }
+body { color: var(--ink); font-family: var(--teksts); line-height: 1.35; }
+
+.slaids { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2rem;
+          width: 100%; max-width: 64rem; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 2.6rem 3.5rem max(4.2rem, 64px); }
+.js .slaids { display: none; }
+.js .slaids.redzams { display: flex; }
+
+h1, h2, h3 { font-family: var(--virsraksti); font-weight: 600; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: 3.1rem; color: var(--primary); }
+h3 { font-size: 1.9rem; }
+code { font-family: var(--mono); font-weight: 500; font-size: .92em; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; padding: 0; display: grid; gap: 1.15rem; }
+li { font-size: 1.6rem; line-height: 1.28; padding-left: 1.5rem; position: relative; }
+li::before { content: ""; position: absolute; left: 0; top: .58em; width: .85rem; height: .16rem; background: var(--primary); }
+.divi { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
+
+/* 1. slaids */
+.tituls { max-width: none; padding: 0; gap: 0; flex-direction: row; justify-content: stretch; background: var(--primary); color: var(--on-primary); }
+.tituls > div { flex: 0 0 50%; align-self: center; padding: 3rem 3rem 5rem 4.5rem; }
+.tituls > img { flex: 1 1 50%; width: 50%; height: 100vh; height: 100dvh; object-fit: cover; object-position: 62% 50%; }
+.tituls h1 { font-size: 4.2rem; white-space: nowrap; }
+.tituls p { font-size: 1.8rem; margin-top: 1.4rem; line-height: 1.3; }
+.tituls .autors { font-size: 1.5rem; margin-top: 3.4rem; }
+
+/* 2. slaids */
+.kadri { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.kadri img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .4rem; }
+.kadri .neskaidrs { outline: .28rem solid var(--attn); outline-offset: .1rem; }
+.jautajums { background: var(--attn-bg); color: var(--attn); font-weight: 600; font-size: 1.45rem; padding: .7rem 1.1rem; border-radius: .5rem; }
+.kadri + .jautajums { margin-top: 1rem; }
+
+/* 3. slaids */
+.kamera { background: var(--frame); color: var(--frame-ink); border-radius: .7rem; overflow: hidden; }
+.kamera img { width: 100%; height: min(22.4rem, 100vh - 9.2rem - max(4.2rem, 64px)); object-fit: cover; object-position: 50% 30%; }
+.kamera p { font-family: var(--mono); font-weight: 500; font-size: 1.15rem; padding: .6rem 1.1rem; }
+.kamera .jautajums { font-family: var(--teksts); font-weight: 600; font-size: 1.45rem; border-radius: 0; padding: .8rem 1.1rem; }
+.risinajums { grid-template-columns: .8fr 1.2fr; }
+.risinajums .teksts { display: grid; gap: 2rem; }
+
+/* 4. slaids */
+.shema { width: 100%; height: auto; max-height: calc(100vh - 8.2rem - max(4.2rem, 64px)); font-family: var(--teksts); }
+.shema .lielais { font-weight: 600; font-size: 27px; fill: var(--ink); }
+.shema .mazais { font-size: 21px; fill: var(--ink-2); }
+.shema .fails { font-family: var(--mono); font-weight: 500; font-size: 19px; fill: var(--ink-2); }
+.shema .kaste { fill: var(--surface); stroke: var(--rule-strong); stroke-width: 2; }
+.shema .serviss { fill: var(--surface-2); stroke: var(--primary); stroke-width: 3; }
+.shema .baze { fill: var(--primary); }
+.shema .uz-tumsa { fill: var(--on-primary); }
+.shema .bulta { fill: none; stroke: var(--primary); stroke-width: 4; }
+.shema .gals { fill: var(--primary); }
+.shema.saurs { display: none; }
+.shema.saurs .lielais { font-size: 17px; }
+.shema.saurs .mazais, .shema.saurs .fails { font-size: 14px; }
+.shema.saurs .bulta { stroke-width: 3; }
+
+/* 5. slaids */
+.tabulas { display: grid; grid-template-columns: 1fr 10rem 1fr 10rem 1fr; align-items: center; }
+.tabula { background: var(--surface); border: .1rem solid var(--rule-strong); border-radius: .7rem; padding: 1.2rem 1.3rem; }
+.tabula code { font-size: 1.75rem; color: var(--primary); }
+.tabula p { font-size: 1.35rem; color: var(--ink-2); margin-top: .3rem; }
+.saite { text-align: center; font-size: 1.15rem; color: var(--ink-2); }
+.saite::after { content: ""; display: block; height: .2rem; background: var(--primary); margin-top: .3rem; margin-bottom: 1.9rem; }
+.dzesana { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.dzesana p { font-size: 1.5rem; margin-top: .6rem; }
+.dzesana code { display: block; font-size: 1.3rem; color: var(--ink-2); margin-top: .5rem; }
+
+/* 6. slaids */
+.riki { display: grid; gap: .8rem; }
+.riki div { background: var(--surface); border-radius: .6rem; padding: .7rem 1.1rem; }
+.riki code { display: block; font-size: 1.3rem; color: var(--primary); }
+.riki span { font-size: 1.25rem; color: var(--ink-2); }
+.cels { list-style: none; padding: 0; display: grid; gap: 1.35rem; }
+.cels li { font-size: 1.35rem; padding: .7rem 1.1rem; border: .1rem solid var(--rule-strong); border-radius: .6rem; background: var(--bg); }
+.cels li::before { display: none; }
+.cels li + li::after { content: "↓"; position: absolute; left: 1.4rem; top: -1.42rem; line-height: 1.35rem; font-size: 1.2rem; font-weight: 600; color: var(--primary); }
+.cels .atbilde { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+/* 7. un 8. slaids */
+.kolonnas { display: grid; grid-template-columns: .85fr 1.15fr; gap: 3.2rem; align-items: start; }
+.kolonnas h3 { margin-bottom: 1.3rem; }
+.kolonnas li { font-size: 1.45rem; }
+.beigas { grid-template-columns: 1.1fr .9fr; }
+.nakotne { margin: 2.1rem 0 1.1rem; }
+.beigas img { border-radius: .7rem; }
+
+/* Vadība */
+.vadiba { position: fixed; left: 0; right: 0; bottom: 0; display: none; align-items: center; justify-content: flex-end; gap: .6rem; padding: .7rem 1.2rem; pointer-events: none; }
+.js .vadiba { display: flex; }
+.vadiba button { pointer-events: auto; min-width: 48px; min-height: 48px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); color: var(--primary); font: 600 22px var(--teksts); cursor: pointer; }
+.vadiba button:disabled { color: var(--rule-strong); background: var(--surface-2); cursor: default; }
+.vadiba button:focus-visible { outline: 3px solid var(--attn); outline-offset: 2px; }
+.vadiba output { font: 500 17px var(--mono); color: var(--ink); background: var(--surface); border-radius: 8px; padding: 6px 10px; }
+
+/* Telefons stāvus: viena kolonna, burti pēc ekrāna platuma. */
+@media screen and (max-aspect-ratio: 1/1) {
+  html { font-size: min(4.35vw, 2.1vh); }
+  .slaids { max-width: 40rem; gap: 1.3rem; padding: 1.2rem 1.1rem 4.8rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.4rem; }
+  ul { gap: .6rem; }
+  li, .kolonnas li { font-size: 1.12rem; padding-left: 1.3rem; }
+  .divi, .risinajums, .kolonnas, .beigas { grid-template-columns: 1fr; gap: 1.4rem; }
+  .tituls { max-width: none; flex-direction: column-reverse; justify-content: flex-end; padding: 0; }
+  .tituls > div { flex: 0 0 auto; align-self: stretch; padding: 1.6rem 1.3rem 5rem; }
+  .tituls > img { flex: 0 0 auto; width: 100%; height: 50vh; height: 50dvh; }
+  .tituls h1 { font-size: 3rem; }
+  .tituls p { font-size: 1.35rem; margin-top: .8rem; }
+  .tituls .autors { font-size: 1.15rem; margin-top: 1.6rem; }
+  .jautajums, .kamera .jautajums { font-size: 1.12rem; }
+  .kamera img { height: min(15.5rem, 40vh); }
+  .kamera p { font-size: 1rem; }
+  .risinajums .teksts { display: contents; }
+  .risinajums ul { order: 1; }
+  .shema.plats { display: none; }
+  .shema.saurs { display: block; max-height: calc(100vh - 12.5rem); }
+  .tabulas { grid-template-columns: 1fr; }
+  .tabula { padding: .6rem .9rem; }
+  .tabula code { font-size: 1.15rem; }
+  .tabula p { font-size: 1rem; margin-top: 0; }
+  .saite { font-size: 1rem; text-align: left; margin-left: 1.6rem; padding: .45rem .8rem; border-left: .2rem solid var(--primary); }
+  .saite::after { display: none; }
+  .dzesana { grid-template-columns: 1fr; gap: 1rem; }
+  .dzesana p { font-size: 1.08rem; margin-top: .2rem; }
+  .dzesana code { font-size: 1rem; margin-top: .1rem; }
+  .riki { gap: .4rem; }
+  .riki div { padding: .4rem .8rem; }
+  .riki code, .riki span { font-size: 1rem; }
+  .cels { gap: 1.1rem; }
+  .cels li { font-size: 1.02rem; padding: .45rem .8rem; }
+  .cels li + li::after { top: -1.18rem; line-height: 1.1rem; font-size: 1rem; }
+  .kolonnas h3 { margin-bottom: .7rem; }
+  .nakotne { margin: 1.5rem 0 .7rem; }
+  .beigas img { width: 100%; max-height: 32vh; object-fit: cover; }
+}
+
+/* Druka: viens slaids lapā. */
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  html { font-size: 20px; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slaids, .js .slaids { display: flex; width: 1280px; max-width: none; height: 720px; min-height: 0; overflow: hidden; break-after: page; break-inside: avoid; }
+  .slaids:last-of-type { break-after: auto; }
+  .tituls > img { height: 720px; }
+  .js .vadiba { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="slaids tituls" aria-label="1. slaids no 8">
+  <div>
+    <h1>Red Deer Edge</h1>
+    <p>Meža kameru novērojumu žurnāls ar MCP serveri</p>
+    <p class="autors">Juris Vītols<br>2026</p>
+  </div>
+  <img src="../static/ilustracijas/bullis_12.jpg" alt="Ilustrācija: bullis ar lieliem ragiem pie barotavas mežā">
+</section>
+
+<section class="slaids" aria-label="2. slaids no 8">
+  <h2>Attēlu ir simtiem, laika maz</h2>
+  <div class="divi">
+    <ul>
+      <li>Medniekam ir vairākas meža kameras.</li>
+      <li>Tās atsūta simtiem attēlu.</li>
+      <li>Visi jāizskata pašam.</li>
+      <li>MI kamerā ne vienmēr ir drošs.</li>
+    </ul>
+    <div>
+      <div class="kadri" role="img" aria-label="Divpadsmit kameru attēli; pie viena MI nav drošs">
+        <img src="../static/ilustracijas/stirna.jpg" alt="">
+        <img src="../static/ilustracijas/mezacuka.jpg" alt="">
+        <img src="../static/ilustracijas/lapsa.jpg" alt="">
+        <img src="../static/ilustracijas/govis.jpg" alt="">
+        <img src="../static/ilustracijas/alnis.jpg" alt="">
+        <img class="neskaidrs" src="../static/ilustracijas/bullis_7.jpg" alt="">
+        <img src="../static/ilustracijas/cits.jpg" alt="">
+        <img src="../static/ilustracijas/jenotsuns.jpg" alt="">
+        <img src="../static/ilustracijas/jauns_bullis.jpg" alt="">
+        <img src="../static/ilustracijas/govs.jpg" alt="">
+        <img src="../static/ilustracijas/bullis.jpg" alt="">
+        <img src="../static/ilustracijas/tels.jpg" alt="">
+      </div>
+      <p class="jautajums">74 % drošs. Vai tas ir bullis Nr.&nbsp;7?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slaids" aria-label="3. slaids no 8">
+  <div class="divi risinajums">
+    <div class="teksts">
+      <h2>Viens žurnāls visām kamerām</h2>
+      <ul>
+        <li>Visi apmeklējumi ir vienā sarakstā.</li>
+        <li>Ja MI šaubās, lapa jautā.</li>
+        <li>Cilvēks apstiprina vai izlabo.</li>
+        <li>Claude atbild no tiem pašiem datiem.</li>
+      </ul>
+    </div>
+    <div class="kamera">
+      <img src="../static/ilustracijas/bullis_7.jpg" alt="Ilustrācija: bullis ar lieliem ragiem sniegā">
+      <p>RDE-02 · Purva stiga · 1 °C</p>
+      <p class="jautajums">Vai tas ir bullis Nr.&nbsp;7?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slaids" aria-label="4. slaids no 8">
+  <h2>Viens serviss, viena datubāze</h2>
+  <svg class="shema plats" viewBox="0 0 1160 470" role="img" aria-label="Cilvēks lieto lapas, Claude lieto MCP serveri. Abi ir vienā servisā un caur vaicajumi.py lasa vienu PostgreSQL datubāzi.">
+    <defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="gals" d="M0 0 10 5 0 10z"/></marker></defs>
+    <rect class="serviss" x="290" y="2" width="580" height="466" rx="14"/>
+    <text class="lielais" x="316" y="44">Render serviss: FastAPI</text>
+    <rect class="kaste" x="2" y="80" width="200" height="120" rx="12"/>
+    <text class="lielais" x="26" y="134">Cilvēks</text><text class="mazais" x="26" y="168">pārlūks</text>
+    <rect class="kaste" x="2" y="310" width="200" height="120" rx="12"/>
+    <text class="lielais" x="26" y="364">Claude</text><text class="mazais" x="26" y="398">MCP klients</text>
+    <rect class="kaste" x="316" y="80" width="236" height="120" rx="12"/>
+    <text class="lielais" x="338" y="124">Lapas</text><text class="mazais" x="338" y="154">lasa un raksta</text><text class="fails" x="338" y="183">main.py</text>
+    <rect class="kaste" x="316" y="310" width="236" height="120" rx="12"/>
+    <text class="lielais" x="338" y="354">MCP serveris</text><text class="mazais" x="338" y="384">tikai lasa</text><text class="fails" x="338" y="413">mcp_serveris.py</text>
+    <rect class="kaste" x="640" y="195" width="206" height="120" rx="12"/>
+    <text class="lielais" x="660" y="249">Vaicājumi</text><text class="fails" x="660" y="283">vaicajumi.py</text>
+    <path class="baze" d="M940 185c0-22 49-34 109-34s109 12 109 34v140c0 22-49 34-109 34s-109-12-109-34z"/>
+    <ellipse cx="1049" cy="185" rx="109" ry="30" fill="#2E6B4A"/>
+    <text class="lielais uz-tumsa" x="1049" y="262" text-anchor="middle">PostgreSQL</text><text class="mazais uz-tumsa" x="1049" y="296" text-anchor="middle">3 tabulas</text>
+    <g class="bulta" marker-end="url(#b1)">
+      <path d="M204 140H312" marker-end="url(#b1)"/><path d="M204 370H312" marker-end="url(#b1)"/>
+      <path d="M554 140H596V230H636" marker-end="url(#b1)"/><path d="M554 370H596V280H636" marker-end="url(#b1)"/>
+      <path d="M848 255H936" marker-end="url(#b1)"/>
+    </g>
+  </svg>
+  <svg class="shema saurs" viewBox="0 0 360 560" role="img" aria-label="Cilvēks lieto lapas, Claude lieto MCP serveri. Abi ir vienā servisā un caur vaicajumi.py lasa vienu PostgreSQL datubāzi.">
+    <defs><marker id="b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path class="gals" d="M0 0 10 5 0 10z"/></marker></defs>
+    <rect class="serviss" x="2" y="122" width="356" height="280" rx="12"/>
+    <text class="lielais" x="180" y="151" text-anchor="middle">Render: FastAPI</text>
+    <rect class="kaste" x="14" y="2" width="158" height="68" rx="10"/>
+    <text class="lielais" x="28" y="32">Cilvēks</text><text class="mazais" x="28" y="54">pārlūks</text>
+    <rect class="kaste" x="188" y="2" width="158" height="68" rx="10"/>
+    <text class="lielais" x="202" y="32">Claude</text><text class="mazais" x="202" y="54">MCP klients</text>
+    <rect class="kaste" x="14" y="166" width="158" height="88" rx="10"/>
+    <text class="lielais" x="28" y="194">Lapas</text><text class="mazais" x="28" y="216">lasa un raksta</text><text class="fails" x="28" y="238">main.py</text>
+    <rect class="kaste" x="188" y="166" width="158" height="88" rx="10"/>
+    <text class="lielais" x="202" y="194">MCP serveris</text><text class="mazais" x="202" y="216">tikai lasa</text><text class="fails" x="202" y="238">mcp_serveris.py</text>
+    <rect class="kaste" x="90" y="312" width="180" height="72" rx="10"/>
+    <text class="lielais" x="180" y="344" text-anchor="middle">Vaicājumi</text><text class="fails" x="180" y="367" text-anchor="middle">vaicajumi.py</text>
+    <path class="baze" d="M90 466c0-12 40-19 90-19s90 7 90 19v72c0 12-40 19-90 19s-90-7-90-19z"/>
+    <ellipse cx="180" cy="466" rx="90" ry="17" fill="#2E6B4A"/>
+    <text class="lielais uz-tumsa" x="180" y="510" text-anchor="middle">PostgreSQL</text><text class="mazais uz-tumsa" x="180" y="532" text-anchor="middle">3 tabulas</text>
+    <g class="bulta">
+      <path d="M93 72V162" marker-end="url(#b2)"/><path d="M267 72V162" marker-end="url(#b2)"/>
+      <path d="M93 256V282H150V308" marker-end="url(#b2)"/><path d="M267 256V282H210V308" marker-end="url(#b2)"/>
+      <path d="M180 386V443" marker-end="url(#b2)"/>
+    </g>
+  </svg>
+</section>
+
+<section class="slaids" aria-label="5. slaids no 8">
+  <h2>Trīs saistītas tabulas</h2>
+  <div class="tabulas">
+    <div class="tabula"><code>kameras</code><p>3 kameras</p></div>
+    <p class="saite">1 : daudzi</p>
+    <div class="tabula"><code>apmeklejumi</code><p>18 ieraksti</p></div>
+    <p class="saite">daudzi : 0 vai 1</p>
+    <div class="tabula"><code>briezi</code><p>6 brieži</p></div>
+  </div>
+  <div class="dzesana">
+    <div><h3>Dzēš kameru</h3><p>Ja tai ir apmeklējumi, datubāze atsaka.</p><code>ON DELETE RESTRICT</code></div>
+    <div><h3>Dzēš briedi</h3><p>Apmeklējumi paliek, pazūd tikai saite.</p><code>ON DELETE SET NULL</code></div>
+  </div>
+</section>
+
+<section class="slaids" aria-label="6. slaids no 8">
+  <h2>Četri rīki, ar kuriem Claude lasa datus</h2>
+  <div class="divi">
+    <div class="riki">
+      <div><code>atrast_apmeklejumus</code><span>kādi dzīvnieki, kad un kur</span></div>
+      <div><code>brieza_kartite</code><span>viens bullis pēc numura</span></div>
+      <div><code>kameru_stavoklis</code><span>baterija un signāls</span></div>
+      <div><code>noverojumu_kopsavilkums</code><span>pārskats par periodu</span></div>
+    </div>
+    <ol class="cels">
+      <li>Kad un kur pēdējoreiz redzēts bullis Nr.&nbsp;12?</li>
+      <li><code>brieza_kartite(numurs=12)</code></li>
+      <li>Datubāze, tikai lasīšana</li>
+      <li class="atbilde">Ozolu barotavā, laiks tāds pats kā lapā.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slaids" aria-label="7. slaids no 8">
+  <h2>Drošība un MI kļūdas</h2>
+  <div class="kolonnas">
+    <div>
+      <h3>Kā sargāju datus</h3>
+      <ul>
+        <li>Datubāzes parole ir tikai vides mainīgajā.</li>
+        <li>MCP rīki datus tikai lasa.</li>
+        <li>Ievadi pārbauda serveris.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Kur MI kļūdījās</h3>
+      <ul>
+        <li>Ieteica klasi FastMCP, bet MCP bibliotēkas 2.&nbsp;versijā tās vairs nav.</li>
+        <li>MCP serveris uz publisku adresi atbildēja ar kļūdu 421, līdz norādījām atļauto adresi.</li>
+        <li>MCP servera pievienošana saknes adresei aizsegtu lapu „nav atrasts”.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slaids" aria-label="8. slaids no 8">
+  <h2>Secinājumi</h2>
+  <div class="divi beigas">
+    <div>
+      <ul>
+        <li>Lapa un Claude rāda vienus un tos pašus datus.</li>
+        <li>MI minējumu pārbauda cilvēks.</li>
+        <li>MI rakstīto kodu pārbaudu pats.</li>
+      </ul>
+      <h3 class="nakotne">Kas tālāk</h3>
+      <ul>
+        <li>Pieteikšanās datu maiņai</li>
+        <li>Dati no īstas kameras</li>
+      </ul>
+    </div>
+    <img src="../static/ilustracijas/govis.jpg" alt="Ilustrācija: divas staltbriežu govis ar teļu mežā">
+  </div>
+</section>
+
+</main>
+
+<nav class="vadiba" aria-label="Slaidu pārslēgšana">
+  <output id="numurs" aria-live="polite">1 / 8</output>
+  <button type="button" id="atpakal" aria-label="Iepriekšējais slaids">←</button>
+  <button type="button" id="talak" aria-label="Nākamais slaids">→</button>
+</nav>
+
+<script>
+const slaidi = [...document.querySelectorAll('.slaids')];
+const atpakal = document.getElementById('atpakal');
+const talak = document.getElementById('talak');
+let tagad = 0;
+
+function radit(nr) {
+  tagad = Math.max(0, Math.min(slaidi.length - 1, nr));
+  slaidi.forEach((s, i) => s.classList.toggle('redzams', i === tagad));
+  document.getElementById('numurs').textContent = `${tagad + 1} / ${slaidi.length}`;
+  atpakal.disabled = tagad === 0;
+  talak.disabled = tagad === slaidi.length - 1;
+  history.replaceState(null, '', `#${tagad + 1}`);   // pēc pārlādes paliek tas pats slaids
+  window.scrollTo(0, 0);
+}
+
+atpakal.addEventListener('click', e => { radit(tagad - 1); if (e.detail) atpakal.blur(); });
+talak.addEventListener('click', e => { radit(tagad + 1); if (e.detail) talak.blur(); });
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === ' ' && e.target.closest('button')) return;   // atstarpe uz pogas nospiež pašu pogu
+  const uz = { ArrowRight: tagad + 1, ArrowDown: tagad + 1, PageDown: tagad + 1, ' ': tagad + (e.shiftKey ? -1 : 1),
+               ArrowLeft: tagad - 1, ArrowUp: tagad - 1, PageUp: tagad - 1, Home: 0, End: slaidi.length - 1 }[e.key];
+  if (uz === undefined) return;
+  e.preventDefault();
+  radit(uz);
+});
+
+let sakums = null;
+document.addEventListener('touchstart', e => { sakums = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (!sakums) return;
+  const dx = e.changedTouches[0].clientX - sakums.clientX, dy = e.changedTouches[0].clientY - sakums.clientY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) radit(tagad + (dx < 0 ? 1 : -1));
+  sakums = null;
+});
+window.addEventListener('hashchange', () => radit(parseInt(location.hash.slice(1), 10) - 1 || 0));
+
+document.documentElement.classList.add('js');
+radit(parseInt(location.hash.slice(1), 10) - 1 || 0);
+</script>
+</body>
+</html>
