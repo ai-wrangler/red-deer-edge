@@ -18,9 +18,10 @@ APMEKLEJUMS = """
 
 # Meklēšanai: mazie burti bez garumzīmēm un mīkstinājumiem, lai „mezacuka” atrod „mežacūka”.
 BEZ_ZIMEM = "translate(lower({}), 'āčēģīķļņšūž', 'acegiklnsuz')"
+# Pirms katra vārda ir atstarpe, tāpēc var meklēt tikai vārdu sākumos: „āpsis” neatrod „lapsa”.
 MEKLEJAMAIS = BEZ_ZIMEM.format(
-    """concat_ws(' ', a.suga, a.klase, k.nosaukums, k.kods, a.piezime,
-       'nr. ' || b.numurs)""")
+    """' ' || concat_ws(' ', a.suga, a.klase, k.nosaukums, k.kods, a.piezime, 'nr. ' || b.numurs,
+       CASE a.suga WHEN 'staltbriedis' THEN 'briedis' WHEN 'mežacūka' THEN 'cūka' END)""")
 
 
 @contextmanager
@@ -33,7 +34,9 @@ def lasit():
 
 def varda_sakums(vards):
     """Cik burtus meklēt. Latviešu vārdiem mainās galotnes, tāpēc pēdējos divus burtus izlaiž:
-    „cūkas” meklē kā „cūk”, „mežacūkas” kā „mežac”. Vismaz 3 un ne vairāk kā 5 burti."""
+    „cūkas” meklē kā „cūk”, „mežacūkas” kā „mežac”. Kodus un numurus (RDE-02) meklē pilnus."""
+    if any(zime.isdigit() for zime in vards):
+        return len(vards)
     return max(3, min(5, len(vards) - 2))
 
 
@@ -43,7 +46,7 @@ def apmeklejumu_saraksts(teksts=None, kamera=None, suga=None, statuss=None, dien
     """Apmeklējumi, jaunākie vispirms. Katrs filtrs ir neobligāts."""
     nosacijumi, vertibas = ["true"], {"limits": limits}
     for nr, vards in enumerate((teksts or "").split()):
-        nosacijumi.append(f"{MEKLEJAMAIS} LIKE '%%' || {BEZ_ZIMEM.format(f'%(vards{nr})s')} || '%%'")
+        nosacijumi.append(f"{MEKLEJAMAIS} LIKE '%% ' || {BEZ_ZIMEM.format(f'%(vards{nr})s')} || '%%'")
         vertibas[f"vards{nr}"] = vards[:varda_sakums(vards)]
     if kamera:
         nosacijumi.append("(k.kods ILIKE %(kamera)s OR k.nosaukums ILIKE %(kamera)s)")

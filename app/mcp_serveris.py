@@ -166,6 +166,12 @@ def brieza_kartite(numurs: Annotated[int, Field(description="Buļļa numurs, pie
             "atrasts": False, "zinojums": f"Bullis Nr. {numurs} nav atrasts. Zināmie numuri: {zinamie}."})
 
     visi = b["apmeklejumi"]
+    pedejoreiz = None
+    if visi:
+        pedejoreiz = {"laiks": laiks(visi[0]["laiks"]), "vieta": visi[0]["vieta"], "kamera": visi[0]["kamera"]}
+        if visi[0]["statuss"] == "jāpārbauda":
+            pedejoreiz["parbaude"] = NEPARBAUDITS
+            pedejoreiz["piezime"] = "Tas ir MI minējums, nevis fakts."
     atbilde = {
         "atrasts": True,
         "numurs": b["numurs"],
@@ -175,18 +181,12 @@ def brieza_kartite(numurs: Annotated[int, Field(description="Buļļa numurs, pie
         "pirmoreiz": datums(b["pirmoreiz"]),
         "apmeklejumu_skaits": b["skaits"],
         "neparbauditu_skaits": _neparbauditi(visi),
-        "pedejoreiz": None,
+        "pedejoreiz": pedejoreiz,
         "lapa": _lapa(f"/briedis/{numurs}"),
         "apmeklejumi": [_apmeklejums(a) for a in visi[:10]],
     }
     if not visi:
         atbilde["zinojums"] = f"Bullis Nr. {numurs} ir sarakstā, bet neviena apmeklējuma datos nav."
-    else:
-        pedejais = visi[0]
-        atbilde["pedejoreiz"] = {"laiks": laiks(pedejais["laiks"]), "vieta": pedejais["vieta"], "kamera": pedejais["kamera"]}
-        if pedejais["statuss"] == "jāpārbauda":
-            atbilde["pedejoreiz"]["parbaude"] = NEPARBAUDITS
-            atbilde["pedejoreiz_piezime"] = f"Pēdējais apmeklējums {NEPARBAUDITS}: tas ir MI minējums, nevis fakts."
     return _atbilde("brieza_kartite", argumenti, len(visi), atbilde)
 
 

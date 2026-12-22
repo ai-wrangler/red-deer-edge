@@ -19,7 +19,8 @@ def _adrese():
 
 
 # Savienojumu krājums: katrs pieprasījums aizņemas gatavu savienojumu, nevis atver jaunu.
-pool = ConnectionPool(_adrese(), min_size=1, max_size=5, open=False, timeout=10,
+# reconnect_timeout=5: ja datubāze uz brīdi pazūd, savienojumu atjauno dažās sekundēs.
+pool = ConnectionPool(_adrese(), min_size=1, max_size=5, open=False, timeout=10, reconnect_timeout=5,
                       kwargs={"row_factory": dict_row}, check=ConnectionPool.check_connection)
 
 

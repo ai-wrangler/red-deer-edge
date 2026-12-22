@@ -173,7 +173,7 @@ def radit_formu(request, apmeklejuma_id, vertibas, kludas):
     izveles = {"kameras": vaicajumi.kameras(), "sugas": formati.SUGAS, "klases": formati.KLASES,
                "bulli": sorted(b["numurs"] for b in vaicajumi.briezi())}
     return veidnes.TemplateResponse(request, "forma.html", {
-        "lapa": "apmeklejumi", "virsraksts": "Jauns apmeklējums" if jauns else "Labot apmeklējumu",
+        "lapa": "apmeklejumi", "virsraksts": "Pievienot apmeklējumu" if jauns else "Labot apmeklējumu",
         "darbiba": adrese, "atcelt": "/" if jauns else f"/apmeklejums/{apmeklejuma_id}",
         "vertibas": vertibas, "kludas": kludas, "izveles": izveles}, 422 if kludas else 200)
 
@@ -260,7 +260,8 @@ def briezi(request: Request):
 
 @app.get("/briedis/{numurs}")
 def briedis(request: Request, numurs: Numurs):
-    return veidnes.TemplateResponse(request, "briedis.html", {"lapa": "briezi", "b": vai_404(vaicajumi.briedis(numurs))})
+    b = vai_404(vaicajumi.briedis(numurs))
+    return veidnes.TemplateResponse(request, "briedis.html", {"lapa": "briezi", "b": b})
 
 
 @app.get("/kameras")
