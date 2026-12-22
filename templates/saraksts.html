@@ -1,0 +1,83 @@
+{% extends "pamats.html" %}
+{% import "dalas.html" as dalas %}
+{% block virsraksts %}Apmeklējumi{% endblock %}
+{% block sliedes_apaksa %}{{ dalas.baterijas(izveles.kameras) }}{% endblock %}
+
+{% block saturs %}
+<header class="galva saraksta-galva">
+  <h1>Apmeklējumi</h1>
+  <a class="poga poga-galvena" href="/apmeklejums/jauns">Pievienot<span class="tikai-dators"> apmeklējumu</span></a>
+  <ul class="skaitli">
+    <li><strong>{{ skaitli.diena }}</strong> pēdējās 24 h</li>
+    <li {% if skaitli.japarbauda %}class="gaida"{% endif %}><strong>{{ skaitli.japarbauda }}</strong> jāpārbauda</li>
+    <li class="{% if skaitli.kameras %}slikti{% endif %} tikai-telefons"><strong>{{ skaitli.kameras }}</strong> {{ "kamera" if skaitli.kameras % 10 == 1 and skaitli.kameras % 100 != 11 else "kameras" }} jāapskata</li>
+  </ul>
+</header>
+
+<form class="filtri" method="get" action="/" role="search" data-filtri>
+  <label class="mekle">
+    <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.25"/><path d="M12 12l4 4"/></svg>
+    <input type="search" name="teksts" value="{{ filtri.teksts }}" placeholder="Meklēt sugu, vietu vai bulli" aria-label="Meklēt sugu, vietu vai bulli">
+  </label>
+  <select name="kamera" aria-label="Kamera" {% if filtri.kamera %}class="izveleta"{% endif %}>
+    <option value="">Kamera</option>
+    {% for k in izveles.kameras %}<option value="{{ k.kods }}" {% if filtri.kamera == k.kods %}selected{% endif %}>{{ k.nosaukums }}</option>
+    {% endfor %}
+  </select>
+  <select name="suga" aria-label="Suga" {% if filtri.suga %}class="izveleta"{% endif %}>
+    <option value="">Suga</option>
+    {% for s in izveles.sugas %}<option value="{{ s }}" {% if filtri.suga == s %}selected{% endif %}>{{ s|lielais }}</option>
+    {% endfor %}
+  </select>
+  <select name="statuss" aria-label="Statuss" {% if filtri.statuss %}class="izveleta"{% endif %}>
+    <option value="">Statuss</option>
+    {% for s in izveles.statusi %}<option value="{{ s }}" {% if filtri.statuss == s %}selected{% endif %}>{{ STATUSU_NOSAUKUMI[s] }}</option>
+    {% endfor %}
+  </select>
+  <select name="dienas" aria-label="Periods" {% if filtri.dienas %}class="izveleta"{% endif %}>
+    <option value="">Periods</option>
+    {% for vertiba, nosaukums in izveles.periodi %}<option value="{{ vertiba }}" {% if filtri.dienas == vertiba %}selected{% endif %}>{{ nosaukums }}</option>
+    {% endfor %}
+  </select>
+  <button class="poga" type="submit">Atlasīt</button>
+</form>
+
+{% if filtrets and apmeklejumi %}
+<p class="filtru-rinda"><span>Atrasti: <strong>{{ apmeklejumi|length }}</strong></span> <a class="saite" href="/">Notīrīt filtrus</a></p>
+{% endif %}
+
+{% if apmeklejumi %}
+{# Datorā tā ir tabula. Telefonā stils.css katru rindu pārvērš par kartīti. #}
+<table class="apmeklejumi">
+  <thead>
+    <tr><th scope="col">Dzīvnieks</th><th scope="col">Vieta</th><th scope="col">Laiks</th><th scope="col">MI drošība</th><th scope="col">Statuss</th></tr>
+  </thead>
+  <tbody>
+    {% for a in apmeklejumi %}
+    <tr {% if a|jautajums %}class="gaida"{% endif %}>
+      <th scope="row"><div class="dzivnieks">
+        <img src="{{ a|attels }}" alt="" width="100" height="75" loading="lazy">
+        <a class="nosaukums" href="/apmeklejums/{{ a.id }}">{{ a|nosaukums }}</a>
+        {% if a|jautajums %}<span class="strips"><span>{{ a|jautajums }}</span> <span class="tikai-telefons">Pārbaudīt</span></span>
+        {% elif a.piezime %}<span class="piezime tikai-dators">{{ a.piezime }}</span>{% endif %}
+      </div></th>
+      <td class="vieta">{{ a.vieta }}</td>
+      <td class="laiks mono">{{ a.laiks|laiks_iss }}</td>
+      <td class="mi">{{ dalas.drosiba(a.drosiba) }}</td>
+      <td class="statuss"><span class="zime {% if a|jautajums %}zime-gaida{% endif %}">{{ STATUSU_NOSAUKUMI[a.statuss] }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="tukss">
+  {% if filtrets %}
+  <p>Nekas neatbilst filtriem.</p>
+  <a class="poga" href="/">Notīrīt filtrus</a>
+  {% else %}
+  <p>Apmeklējumu vēl nav.</p>
+  <a class="poga" href="/apmeklejums/jauns">Pievienot pirmo</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

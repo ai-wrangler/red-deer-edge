@@ -1,0 +1,46 @@
+{% extends "pamats.html" %}
+{% import "dalas.html" as dalas %}
+{% block virsraksts %}{{ a|nosaukums }}{% endblock %}
+
+{% block saturs %}
+{{ dalas.galva(a|nosaukums, "/", "sarakstu") }}
+{% if zinojums %}<p class="zinojums" role="status">{{ zinojums }}</p>{% endif %}
+
+<div class="divas-kolonnas">
+  <figure class="kadrs">
+    <img src="{{ a|attels }}" alt="{{ a|nosaukums }}, ilustrācija" width="800" height="600">
+    <figcaption>
+      <span>{{ a.laiks|laiks }}</span>
+      {% if a.temperatura is not none %}<span>{{ a.temperatura }} °C</span>{% endif %}
+      <span>{{ a.kamera }}</span>
+    </figcaption>
+  </figure>
+
+  <div class="kolonna">
+    {% if a|jautajums %}
+    <section class="jautajums">
+      <h2>{{ a|jautajums }}</h2>
+      <p>{% if a.drosiba is not none %}Kamera ir droša tikai par {{ a.drosiba }} %. {% endif %}
+        {% if a.bullis %}Salīdzini ragus ar <a href="/briedis/{{ a.bullis }}">brieža kartīti</a>.{% else %}Apskati attēlu un izlem.{% endif %}</p>
+      <div class="pogas">
+        <form method="post" action="/apmeklejums/{{ a.id }}/apstiprinat"><button class="poga poga-galvena" type="submit">Apstiprināt</button></form>
+        <a class="poga" href="/apmeklejums/{{ a.id }}/labot">Labot</a>
+      </div>
+    </section>
+    {% endif %}
+
+    <dl class="fakti">
+      <div><dt>Vieta</dt><dd>{{ a.vieta }}</dd></div>
+      <div><dt>Suga</dt><dd>{{ a.suga|lielais }}</dd></div>
+      {% if a.klase %}<div><dt>Klase</dt><dd>{{ a.klase|lielais }}</dd></div>{% endif %}
+      {% if a.bullis and not a|jautajums %}<div><dt>Brieža kartīte</dt><dd><a href="/briedis/{{ a.bullis }}">Bullis Nr. {{ a.bullis }}</a></dd></div>{% endif %}
+      <div><dt>Skaits</dt><dd class="mono">{{ a.skaits }}</dd></div>
+      <div><dt>MI drošība</dt><dd>{{ dalas.drosiba(a.drosiba) }}</dd></div>
+      <div><dt>Statuss</dt><dd {% if a|jautajums %}class="gaida"{% endif %}>{{ STATUSU_NOSAUKUMI[a.statuss] }}</dd></div>
+      {% if a.piezime %}<div><dt>Piezīme</dt><dd>{{ a.piezime }}</dd></div>{% endif %}
+    </dl>
+
+    {% if not a|jautajums %}<a class="poga poga-plata" href="/apmeklejums/{{ a.id }}/labot">Labot</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

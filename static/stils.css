@@ -1,0 +1,306 @@
+/* Red Deer Edge: egļu zaļš uz gaiša bērza papīra. Vispirms telefons (390 px), no 900 px – dators.
+   Oranžs ir tikai tur, kur cilvēkam jāatbild. Sarkans – tikai kameras problēmai vai nepareizai ievadei. */
+
+/* ---------- Fonti: katram ir pamata burti (latin) un latviešu burti (latin-ext) ---------- */
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url(fonti/barlow-semi-condensed-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url(fonti/barlow-semi-condensed-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(fonti/ibm-plex-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(fonti/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url(fonti/ibm-plex-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url(fonti/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(fonti/ibm-plex-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(fonti/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(fonti/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(fonti/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(fonti/ibm-plex-mono-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(fonti/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---------- Krāsas ---------- */
+:root {
+  color-scheme: light dark;
+  --bg:#EEF0EA; --surface:#FBFCF8; --surface-2:#E3E7DE; --ink:#141C18; --ink-2:#47544D;
+  --rule:#C9D0C6; --rule-strong:#6E7B73; --primary:#1E4A39; --on-primary:#FFFFFF;
+  --attn:#AD3F0C; --attn-bg:#FBE6DA; --ok:#2E6B4A; --warn:#7D5800; --crit:#A3261F;
+  --gold:#A87B12; --silver:#6F7A82; --bronze:#8F532C; --frame:#0B0F0D; --frame-ink:#E8EDE6;
+  --attn-ink:#7A2C08;                                     /* teksts uz oranžā fona */
+  --rail:#1E4A39; --rail-ink:#FFFFFF; --rail-ink-2:#D5E3DB; --rail-on:#FBFCF8; --rail-on-ink:#1E4A39;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg:#0D1411; --surface:#151E1A; --surface-2:#1D2823; --ink:#E6ECE6; --ink-2:#A9B6AE;
+  --rule:#2B3832; --rule-strong:#74837B; --primary:#7CC4A0; --on-primary:#0D1411;
+  --attn:#F08A4B; --attn-bg:#3A2114; --ok:#7CC4A0; --warn:#E0B341; --crit:#F0736B;
+  --gold:#E2B94A; --silver:#B4BEC6; --bronze:#CF8A5A; --frame:#000000; --frame-ink:#E8EDE6;
+  --attn-ink:#F7BC9A;
+  --rail:#143226; --rail-ink:#E6ECE6; --rail-ink-2:#A9C2B5; --rail-on:#0D1411; --rail-on-ink:#7CC4A0;
+} }
+
+/* ---------- Pamats ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.35 "IBM Plex Sans", system-ui, sans-serif; }
+h1, h2 { margin: 0; font-family: "Barlow Semi Condensed", system-ui, sans-serif; font-weight: 600; line-height: 1.15; }
+h1 { font-size: 26px; line-height: 1.1; }
+h2 { font-size: 20px; }
+p, ul, ol, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; object-fit: cover; }
+strong, b { font-weight: 600; }
+a { color: var(--primary); }
+input, select, textarea, button { font: inherit; color: inherit; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.tikai-dators { display: none; }
+.izlaist { position: absolute; left: 16px; top: -80px; z-index: 20; padding: 12px 16px; border-radius: 8px; background: var(--primary); color: var(--on-primary); }
+.izlaist:focus { top: 8px; }
+
+.poga { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--primary); border-radius: 8px; background: var(--surface); color: var(--primary); font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+.poga-galvena { background: var(--primary); color: var(--on-primary); }
+.poga-plata { width: 100%; }
+.saite { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+.zime { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+.zime-gaida { background: var(--attn-bg); color: var(--attn-ink); font-weight: 600; }
+.zime-seko { color: var(--primary); font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 600; }
+
+/* ---------- Izkārtojums telefonā: cilnes apakšā ---------- */
+.lapa { max-width: 720px; margin: 0 auto; padding: 0 16px calc(84px + env(safe-area-inset-bottom)); }
+.sliede { position: fixed; inset: auto 0 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom); }
+.zimols, .sliedes-baterijas { display: none; }
+.cilnes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px 4px 6px; }
+.cilnes a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; border-radius: 8px; color: var(--ink-2); font-size: 12.5px; text-decoration: none; }
+.cilnes a[aria-current] { color: var(--primary); font-weight: 600; }
+.cilnes svg, .atpakal svg, .mekle svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cilnes a[aria-current] svg { stroke-width: 2.1; }
+.kajene { padding: 20px 0 16px; color: var(--ink-2); font-size: 14px; }
+
+.galva { display: flex; align-items: center; gap: 12px; padding: 12px 0 10px; }
+.galva h1 { flex: 1; min-width: 0; }
+.galva-atpakal { gap: 4px; margin-left: -12px; padding: 6px 0; }
+.atpakal { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 8px; }
+.ievads { margin-bottom: 12px; color: var(--ink-2); }
+
+/* ---------- Saraksts ---------- */
+.saraksta-galva { flex-wrap: wrap; }
+.skaitli { flex-basis: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.skaitli li { padding: 8px 10px; border-radius: 12px; background: var(--surface); color: var(--ink-2); font-size: 13px; line-height: 1.25; }
+.skaitli strong { display: block; color: var(--ink); font: 600 24px/1.1 "Barlow Semi Condensed", system-ui, sans-serif; }
+.skaitli .gaida { background: var(--attn-bg); color: var(--attn-ink); }
+.skaitli .gaida strong { color: var(--attn); }
+.skaitli .slikti strong { color: var(--crit); }
+
+.filtri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; margin-bottom: 10px; }
+.mekle { grid-column: 1 / 4; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); }
+.mekle svg { flex: none; width: 18px; height: 18px; color: var(--ink-2); }
+.mekle input { flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; outline: 0; background: transparent; font-size: 16px; text-overflow: ellipsis; }
+.mekle input::placeholder { color: var(--ink-2); opacity: 1; }
+.mekle:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.filtri .poga { grid-area: 1 / 4; min-width: 0; padding: 0 6px; font-size: 15px; }
+.filtri select { min-width: 0; height: 48px; padding: 0 18px 0 8px; border: 1px solid var(--rule); font-size: 14px; background-position: right 7px center; }
+.filtri select.izveleta { border: 1.5px solid var(--primary); color: var(--primary); font-weight: 600; }
+.filtru-rinda { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink-2); font-size: 15px; }
+
+select { appearance: none; -webkit-appearance: none; border-radius: 8px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='none' stroke='%236E7B73' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; text-overflow: ellipsis; }
+
+.apmeklejumi, .apmeklejumi tbody { display: block; width: 100%; }
+.apmeklejumi thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.apmeklejumi tbody tr { position: relative; display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 3px 6px; min-height: 91px; margin-bottom: 8px; padding: 8px 10px 8px 120px; overflow: hidden; border-radius: 12px; background: var(--surface); }
+.apmeklejumi th, .apmeklejumi td { padding: 0; font-weight: 400; text-align: left; }
+.apmeklejumi tbody th, .dzivnieks { display: contents; }
+.apmeklejumi img { position: absolute; left: 8px; top: 8px; width: 100px; height: 75px; border-radius: 8px; }
+.nosaukums { color: var(--ink); text-decoration: none; }
+.apmeklejumi .nosaukums { flex: 0 0 100%; font: 600 20px/1.15 "Barlow Semi Condensed", system-ui, sans-serif; }
+.nosaukums::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }  /* spiežama ir visa kartīte */
+.nosaukums:focus-visible { outline: none; }
+.nosaukums:focus-visible::after { outline: 3px solid var(--primary); outline-offset: -3px; }
+.vieta, .laiks { color: var(--ink-2); font-size: 15px; }
+.vieta::after { content: ","; }
+.apmeklejumi .laiks { flex: 1 0 auto; font-size: 14px; }
+.mi { font-size: 14.5px; }
+.statuss { margin-left: auto; }
+.strips { order: 9; flex: 0 0 calc(100% + 130px); display: flex; justify-content: space-between; gap: 12px; margin: 6px -10px -8px -120px; padding: 10px 12px; background: var(--attn-bg); color: var(--attn-ink); font-size: 15px; font-weight: 600; }
+
+.drosiba { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.drosiba .mono { font-weight: 500; }
+.drosiba-cilveks { color: var(--ink-2); }
+.punkts { flex: none; width: 12px; height: 12px; }
+.punkts-pilns { fill: var(--ok); }
+.punkts-aplis { fill: none; stroke: var(--attn); stroke-width: 1.5; }
+.punkts-videjs { stroke: var(--warn); }
+.punkts-puse { fill: var(--warn); }
+
+.tukss { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 48px 16px; border-radius: 12px; background: var(--surface); text-align: center; }
+.kods { color: var(--ink-2); font-size: 20px; }
+main > .tukss:first-child { margin-top: 24px; }
+
+/* ---------- Viens apmeklējums un brieža kartīte ---------- */
+.zinojums { margin-bottom: 10px; padding: 12px 14px; border-left: 4px solid var(--ok); border-radius: 8px; background: var(--surface); font-weight: 600; }
+.divas-kolonnas, .kolonna { display: flex; flex-direction: column; gap: 14px; }
+.kadrs { margin: 0 -16px; background: var(--frame); }
+.kadrs img { width: 100%; height: auto; aspect-ratio: 390 / 256; }
+.kadrs figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px; color: var(--frame-ink); font: 400 14px/1.35 "IBM Plex Mono", ui-monospace, monospace; }
+.jautajums { margin: -14px -16px 0; padding: 14px 16px 16px; background: var(--attn-bg); }
+.jautajums h2 { color: var(--attn-ink); font-size: 22px; }
+.jautajums p { margin: 4px 0 12px; font-size: 16px; }
+.pogas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pogas .poga { width: 100%; min-height: 52px; }
+
+.fakti { padding: 2px 14px; border-radius: 12px; background: var(--surface); }
+.fakti div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.fakti div:last-child { border-bottom: 0; }
+.fakti dt { flex: none; color: var(--ink-2); }
+.fakti dd { min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.fakti dd a { display: inline-block; margin: -11px 0; padding: 11px 0; }
+.fakti .gaida { color: var(--attn); font-weight: 600; }
+.slikti { color: var(--crit); font-weight: 600; }
+
+.isi-fakti { display: grid; grid-template-columns: 1.4fr 1.2fr .9fr; gap: 12px; }
+.isi-fakti dt { color: var(--ink-2); font-size: 14px; }
+.isi-fakti dd { font-size: 16px; font-weight: 600; }
+.isi-fakti .mono { font-weight: 400; font-size: 15px; line-height: 1.45; }
+
+.kartite { position: relative; padding: 12px 14px; border-radius: 12px; background: var(--surface); }
+.kartites-galva { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.kartites-galva .mono { font-size: 16px; font-weight: 500; white-space: nowrap; }
+.padoms { margin-top: 6px; color: var(--ink-2); font-size: 14px; }
+
+.skala { display: block; width: 100%; max-width: 460px; height: auto; margin-top: 8px; }
+.skala-fons { fill: var(--surface-2); }
+.skala-diapazons { fill: var(--primary); }
+.skala-atzime { stroke-width: 2; }
+.bronza { stroke: var(--bronze); } .sudrabs { stroke: var(--silver); } .zelts { stroke: var(--gold); }
+.skala text { text-anchor: middle; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; fill: var(--ink); }
+.skala .skala-vards { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink-2); }
+.skala .skala-sakums { text-anchor: start; } .skala .skala-beigas { text-anchor: end; }
+
+.rindas a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.rindas li:last-child a { border-bottom: 0; }
+.rindas .mono { flex: none; font-size: 14.5px; }
+
+/* ---------- Brieži un kameras ---------- */
+.kartites { display: grid; gap: 10px; }
+.briezu-kartite { display: flex; gap: 12px; padding: 8px 10px 8px 8px; }
+.briezu-kartite img { flex: none; width: 100px; height: 75px; border-radius: 8px; }
+.briezu-kartite > div { flex: 1; min-width: 0; }
+.briezu-kartite h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; }
+.briezu-kartite p { margin-top: 2px; color: var(--ink-2); font-size: 14.5px; }
+.briezu-kartite .mono { font-size: 13.5px; }
+.kameras-kartite .fakti { padding: 0; }
+.kameras-kartite .fakti dd { display: flex; align-items: center; gap: 10px; }
+.bridinajums { margin-top: 8px; padding: 8px 12px; border: 1.5px solid var(--crit); border-radius: 8px; color: var(--crit); font-weight: 600; }
+.baterija { width: 60px; height: 14px; }
+.baterija-fons { fill: var(--surface-2); }
+.baterija-limenis { fill: var(--ok); }
+.slikti .baterija-limenis { fill: var(--crit); }
+
+/* ---------- Forma ---------- */
+.forma-lauki { display: flex; flex-direction: column; gap: 14px; }
+.lauku-rinda { display: flex; gap: 10px; }
+.lauks { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.lauks label { font-size: 15px; font-weight: 500; }
+.lauks input, .lauks select, .lauks textarea { width: 100%; min-width: 0; min-height: 48px; padding: 0 11px; border: 1px solid var(--rule-strong); border-radius: 8px; background-color: var(--surface); font-size: 16px; }
+.lauks .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.lauks select { padding-right: 28px; background-position: right 11px center; }
+.lauks textarea { min-height: 84px; padding: 10px 12px; resize: vertical; }
+.lauks [aria-invalid] { border: 2px solid var(--crit); }
+.kluda { margin-top: 5px; color: var(--crit); font-size: 15px; }
+.kludu-kopsavilkums { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--crit); border-radius: 8px; background: var(--surface); }
+.kludu-kopsavilkums strong { color: var(--crit); }
+.kludu-kopsavilkums span { color: var(--ink-2); font-size: 15px; }
+.forma-pogas { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.forma-pogas .poga { min-height: 52px; }
+
+/* ---------- Jautā Claude ---------- */
+.jautat { display: grid; gap: 18px; }
+.jautat h2 { margin-bottom: 8px; }
+.adrese { padding: 14px; border-radius: 12px; background: var(--rail); color: var(--rail-ink); }
+.adrese h2 { margin: 0; color: var(--rail-ink-2); font: 400 15px/1.35 "IBM Plex Sans", system-ui, sans-serif; }
+.adrese code { display: block; margin: 4px 0 0; font: 400 15px/1.45 "IBM Plex Mono", ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.adrese .poga { width: 100%; margin-top: 12px; border-color: transparent; background: var(--rail-on); color: var(--rail-on-ink); }
+.soli { display: grid; gap: 6px; padding-left: 24px; }
+.soli a { overflow-wrap: anywhere; }
+.paraugi { display: grid; gap: 6px; }
+.paraugi li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 0 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+.paraugi span { padding: 8px 0; }
+.paraugi button { flex: none; min-width: 72px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--primary); font-size: 15px; font-weight: 600; cursor: pointer; }
+.riki { display: grid; gap: 8px; }
+.riki div { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.riki dt { flex: 0 0 204px; font-size: 14px; }
+.riki dd { color: var(--ink-2); font-size: 15px; }
+
+/* Telefonā formai ciļņu vietā ir pogas „Atcelt” un „Saglabāt”. */
+@media (max-width: 899px) {
+  .ar-formu .sliede { display: none; }
+  .ar-formu .lapa { padding-bottom: 0; }
+  .forma-pogas { position: sticky; bottom: 0; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: var(--surface); }
+}
+
+/* ---------- Dators: zaļa sliede kreisajā pusē, saraksts kā tabula ---------- */
+@media (min-width: 900px) {
+  .tikai-dators { display: inline; }
+  .tikai-telefons { display: none !important; }
+  h1 { font-size: 32px; }
+
+  .sliede { inset: 0 auto 0 0; width: 221px; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px; overflow-y: auto; border: 0; background: var(--rail); color: var(--rail-ink); }
+  .zimols { display: block; padding: 0 12px; color: inherit; font: 600 26px/1.1 "Barlow Semi Condensed", system-ui, sans-serif; text-decoration: none; }
+  .cilnes { display: flex; flex-direction: column; gap: 4px; padding: 0; }
+  .cilnes a { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 12px; color: inherit; font-size: 16px; }
+  .cilnes a:hover { background: rgb(255 255 255 / .1); }
+  .cilnes a[aria-current] { background: var(--rail-on); color: var(--rail-on-ink); }
+  .cilnes svg { display: none; }
+  .sliedes-baterijas { display: block; padding: 0 12px; font-size: 15px; }
+  .sliedes-baterijas p { margin-bottom: 6px; color: var(--rail-ink-2); font-size: 14px; }
+  .sliedes-baterijas li { display: flex; justify-content: space-between; gap: 8px; margin: 0 -8px; padding: 5px 8px; }
+  .sliedes-baterijas .tuksa { border-radius: 6px; background: var(--surface); color: var(--crit); font-weight: 600; }
+  .sliede :focus-visible, .adrese :focus-visible { outline-color: var(--rail-ink); }
+
+  .lapa { max-width: none; margin: 0 0 0 221px; padding: 24px 32px; }
+  main, .kajene { max-width: 1120px; }
+  .kajene { padding: 16px 0 0; }
+  .galva { padding: 0 0 16px; }
+
+  .saraksta-galva { gap: 20px; }
+  .saraksta-galva .poga { order: 3; padding: 0 20px; }
+  .skaitli { flex-basis: auto; display: flex; align-items: center; gap: 20px; }
+  .skaitli li { padding: 0; background: none; color: var(--ink); font-size: 16px; }
+  .skaitli strong { display: inline; font: inherit; font-weight: 600; }
+  .skaitli .gaida { padding: 6px 12px; border-radius: 8px; font-weight: 600; }
+  .skaitli .gaida strong { color: inherit; }
+
+  .filtri { display: flex; gap: 10px; margin-bottom: 16px; }
+  .mekle { flex: 2 1 240px; }
+  .filtri select { flex: 1 1 110px; padding: 0 28px 0 12px; border-color: var(--rule-strong); font-size: 16px; background-position: right 11px center; }
+  .filtri .poga { flex: none; padding: 0 20px; background: transparent; font-size: 16px; }
+  .filtru-rinda { justify-content: flex-start; margin-bottom: 8px; font-size: 16px; }
+
+  .apmeklejumi { display: table; table-layout: fixed; border-collapse: collapse; overflow: hidden; border-radius: 12px; background: var(--surface); font-size: 16px; }
+  .apmeklejumi thead { position: static; display: table-header-group; clip-path: none; }
+  .apmeklejumi tbody { display: table-row-group; }
+  .apmeklejumi tbody tr { display: table-row; border-top: 1px solid var(--rule); }
+  .apmeklejumi tbody tr:hover { background: var(--surface-2); }
+  .apmeklejumi thead th { padding: 10px 14px; color: var(--ink-2); font-size: 14px; font-weight: 500; }
+  .apmeklejumi thead th:nth-child(1) { width: 36%; } .apmeklejumi thead th:nth-child(2) { width: 17%; }
+  .apmeklejumi thead th:nth-child(3) { width: 18%; } .apmeklejumi thead th:nth-child(4) { width: 16%; } .apmeklejumi thead th:nth-child(5) { width: 13%; }
+  .apmeklejumi tbody th, .apmeklejumi tbody td { display: table-cell; padding: 8px 14px; vertical-align: middle; color: var(--ink); font-size: 16px; }
+  .apmeklejumi tbody .laiks { font-size: 14.5px; }
+  .dzivnieks { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-content: center; align-items: center; column-gap: 14px; min-height: 48px; }
+  .apmeklejumi img { position: static; grid-row: 1 / 3; width: 72px; height: 48px; border-radius: 6px; }
+  .apmeklejumi .nosaukums { font: 600 16px/1.35 "IBM Plex Sans", system-ui, sans-serif; }
+  .apmeklejumi .nosaukums:hover { text-decoration: underline; }
+  .dzivnieks .nosaukums:last-child { grid-row: 1 / 3; }
+  .strips { margin: 0; padding: 0; background: none; font-size: 14.5px; font-weight: 400; }
+  .piezime { overflow: hidden; color: var(--ink-2); font-size: 14.5px; text-overflow: ellipsis; white-space: nowrap; }
+  .vieta::after { content: none; }
+  .statuss .zime { padding: 5px 0; background: none; font-size: 16px; }
+  .statuss .zime-gaida { padding: 5px 10px; background: var(--attn-bg); font-size: 14.5px; }
+
+  .divas-kolonnas { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, 1fr); align-items: start; gap: 24px; }
+  .kadrs { margin: 0; border-radius: 12px; overflow: hidden; }
+  .kadrs img { aspect-ratio: 4 / 3; }
+  .jautajums { margin: 0; border-radius: 12px; }
+  .kartites { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .forma { max-width: 640px; }
+  .forma-pogas { margin-top: 20px; }
+  .jautat { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+}

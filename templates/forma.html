@@ -1,0 +1,98 @@
+{% extends "pamats.html" %}
+{% import "dalas.html" as dalas %}
+{% block virsraksts %}{{ virsraksts }}{% endblock %}
+{% block lapas_klase %}ar-formu{% endblock %}
+{% block sliedes_apaksa %}{{ dalas.baterijas(izveles.kameras) }}{% endblock %}
+
+{# Kļūdas atribūti laukam: nosaukums ir atslēga vārdnīcā „kludas”. #}
+{% macro nepareizs(lauks) %}{% if kludas[lauks] %}aria-invalid="true" aria-describedby="{{ lauks }}-kluda"{% endif %}{% endmacro %}
+{% macro kluda(lauks) %}{% if kludas[lauks] %}<p class="kluda" id="{{ lauks }}-kluda">{{ kludas[lauks] }}</p>{% endif %}{% endmacro %}
+
+{# Izvēle no saraksta. Ja saņemtā vērtība sarakstā nav, tā tomēr paliek redzama. #}
+{% macro izvele(lauks, tukss, opcijas) %}
+  <select id="{{ lauks }}" name="{{ lauks }}" {{ nepareizs(lauks) }}>
+    <option value="">{{ tukss }}</option>
+    {% for vertiba, teksts in opcijas %}<option value="{{ vertiba }}" {% if vertibas[lauks] == vertiba|string %}selected{% endif %}>{{ teksts }}</option>
+    {% endfor %}
+    {% if vertibas[lauks] and vertibas[lauks] not in opcijas|map("first")|map("string")|list %}<option value="{{ vertibas[lauks] }}" selected>{{ vertibas[lauks] }}</option>{% endif %}
+  </select>
+{% endmacro %}
+
+{% block saturs %}
+{{ dalas.galva(virsraksts, atcelt, "iepriekšējo lapu") }}
+
+<form class="forma" method="post" action="{{ darbiba }}" novalidate data-forma>
+  <div class="forma-lauki">
+    {% if kludas %}
+    {% set lauki = kludas|reject("equalto", "visparigi")|list|length %}
+    <div class="kludu-kopsavilkums" role="alert" tabindex="-1" data-kludas>
+      <strong>Nav saglabāts{% if lauki %}: izlabo {{ lauki }} {{ "lauku" if lauki == 1 else "laukus" }}{% endif %}</strong>
+      {% if kludas.visparigi %}<span>{{ kludas.visparigi }}</span>{% endif %}
+      <span>Pārējās vērtības ir saglabājušās formā.</span>
+    </div>
+    {% endif %}
+
+    <div>
+      <div class="lauks">
+        <label for="kamera">Kamera</label>
+        {% set kameras = [] %}
+        {% for k in izveles.kameras %}{% set _ = kameras.append((k.kods, k.nosaukums ~ " (" ~ k.kods ~ ")")) %}{% endfor %}
+        {{ izvele("kamera", "Izvēlies kameru", kameras) }}
+      </div>
+      {{ kluda("kamera") }}
+    </div>
+
+    <div>
+      <div class="lauku-rinda">
+        <div class="lauks"><label for="datums">Datums</label><input class="mono" id="datums" name="datums" type="date" value="{{ vertibas.datums }}" {{ nepareizs("laiks") }}></div>
+        <div class="lauks"><label for="laiks">Laiks</label><input class="mono" id="laiks" name="laiks" type="time" value="{{ vertibas.laiks }}" {{ nepareizs("laiks") }}></div>
+      </div>
+      {{ kluda("laiks") }}
+    </div>
+
+    <div>
+      <div class="lauku-rinda">
+        <div class="lauks">
+          <label for="suga">Suga</label>
+          {% set sugas = [] %}{% for s in izveles.sugas %}{% set _ = sugas.append((s, s|lielais)) %}{% endfor %}
+          {{ izvele("suga", "Izvēlies sugu", sugas) }}
+        </div>
+        <div class="lauks">
+          <label for="klase">Klase</label>
+          {% set klases = [] %}{% for k in izveles.klases %}{% set _ = klases.append((k, k|lielais)) %}{% endfor %}
+          {{ izvele("klase", "Nezinu", klases) }}
+        </div>
+      </div>
+      {{ kluda("suga") }}{{ kluda("klase") }}
+    </div>
+
+    <div>
+      <div class="lauku-rinda">
+        <div class="lauks"><label for="skaits">Skaits</label><input class="mono" id="skaits" name="skaits" inputmode="numeric" autocomplete="off" value="{{ vertibas.skaits }}" {{ nepareizs("skaits") }}></div>
+        <div class="lauks">
+          <label for="bullis">Bullis Nr.</label>
+          {% set bulli = [] %}{% for b in izveles.bulli %}{% set _ = bulli.append((b, b)) %}{% endfor %}
+          {{ izvele("bullis", "Nezinu", bulli) }}
+        </div>
+        {# Bez inputmode="numeric": iPhone ciparu tastatūrā nav mīnusa zīmes. #}
+        <div class="lauks"><label for="temperatura">Gaiss, °C</label><input class="mono" id="temperatura" name="temperatura" autocomplete="off" value="{{ vertibas.temperatura }}" {{ nepareizs("temperatura") }}></div>
+      </div>
+      {{ kluda("skaits") }}{{ kluda("bullis") }}{{ kluda("temperatura") }}
+    </div>
+
+    <div>
+      <div class="lauks">
+        <label for="piezime">Piezīme</label>
+        <textarea id="piezime" name="piezime" rows="3" aria-describedby="piezime-padoms{% if kludas.piezime %} piezime-kluda{% endif %}" {% if kludas.piezime %}aria-invalid="true"{% endif %}>{{ vertibas.piezime }}</textarea>
+      </div>
+      {{ kluda("piezime") }}
+      <p class="padoms" id="piezime-padoms">Piezīmes redz visi. Neraksti personas datus.</p>
+    </div>
+  </div>
+
+  <div class="forma-pogas">
+    <a class="poga" href="{{ atcelt }}">Atcelt</a>
+    <button class="poga poga-galvena" type="submit">Saglabāt</button>
+  </div>
+</form>
+{% endblock %}

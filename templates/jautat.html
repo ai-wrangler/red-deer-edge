@@ -1,0 +1,43 @@
+{% extends "pamats.html" %}
+{% block virsraksts %}Jautā Claude{% endblock %}
+
+{% block saturs %}
+<header class="galva"><h1>Jautā Claude</h1></header>
+<p class="ievads">Claude atbild no tiem pašiem datiem, ko redzi lapā. Mainīt tos Claude nevar.</p>
+
+<div class="jautat">
+  <section class="adrese">
+    <h2>MCP servera adrese</h2>
+    <code>{{ mcp_adrese }}</code>
+    {# Poga strādā tikai ar JavaScript, tāpēc to parāda lietotne.js. Bez tā adresi iezīmē ar roku. #}
+    <button class="poga" type="button" data-kopet="{{ mcp_adrese }}" hidden>Kopēt adresi</button>
+  </section>
+
+  <section>
+    <h2>Kā pievienot</h2>
+    <ol class="soli">
+      <li>Pārlūkā atver <a href="https://claude.ai/customize/connectors" rel="noopener">claude.ai/customize/connectors</a></li>
+      <li>Spied „+ Add”, tad „Add custom connector”</li>
+      <li>Ielīmē adresi un izvēlies „No sign-in”</li>
+      <li>Sarunā ieslēdz savienotāju „Red Deer Edge”</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Pamēģini pajautāt</h2>
+    <ul class="paraugi">
+      {% for j in jautajumi %}
+      <li><span>{{ j }}</span><button type="button" data-kopet="{{ j }}" aria-label="Kopēt jautājumu: {{ j }}" hidden>Kopēt</button></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rīki, ko Claude izmanto</h2>
+    <dl class="riki">
+      {% for r in riki %}<div><dt class="mono">{{ r.nosaukums }}</dt><dd>{{ r.apraksts }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+</div>
+{% endblock %}

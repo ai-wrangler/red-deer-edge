@@ -1,0 +1,20 @@
+{% extends "pamats.html" %}
+{% import "dalas.html" as dalas %}
+{% block virsraksts %}Brieži{% endblock %}
+
+{% block saturs %}
+<header class="galva"><h1>Brieži</h1></header>
+<p class="ievads">Buļļi ar numuru. Augšā ir tie, kuriem sekoju.</p>
+<ul class="kartites">
+  {% for b in briezi %}
+  <li class="kartite briezu-kartite">
+    <img src="{{ {'suga': 'staltbriedis', 'klase': b.klase, 'skaits': 1, 'bullis': b.numurs}|attels }}" alt="" width="100" height="75" loading="lazy">
+    <div>
+      <h2><a class="nosaukums" href="/briedis/{{ b.numurs }}">Bullis Nr. {{ b.numurs }}</a>{% if b.seko %} <span class="zime zime-seko">Sekoju</span>{% endif %}</h2>
+      <p>{{ b.klase|lielais }}, <span class="mono">{{ b.cic_no }}–{{ b.cic_lidz }} CIC</span></p>
+      <p>{% if b.pedejais %}{{ dalas.reizes(b.skaits) }}, pēdējoreiz <span class="mono">{{ b.pedejais|laiks_iss }}</span>{% else %}Kamerās vēl nav redzēts{% endif %}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

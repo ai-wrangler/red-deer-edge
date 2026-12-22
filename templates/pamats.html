@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block virsraksts %}{% endblock %} · Red Deer Edge</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231E4A39'/%3E%3Cpath fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' d='M10 14C6 13 4 9 5 3M14 14c4-1 6-5 5-11M5.5 8L3 6M18.5 8L21 6M10 14c0 4 .5 7 2 7s2-3 2-7z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/stils.css">
+  <script src="/static/lietotne.js" defer></script>
+</head>
+<body class="{% block lapas_klase %}{% endblock %}">
+  <a class="izlaist" href="#saturs">Pāriet uz saturu</a>
+
+  {# Telefonā šī josla ir cilnes ekrāna apakšā, no 900 px platuma – zaļa sliede kreisajā pusē. #}
+  <div class="sliede">
+    <a class="zimols" href="/">Red Deer Edge</a>
+    <nav class="cilnes" aria-label="Galvenā izvēlne">
+      <a href="/" {% if lapa == "apmeklejumi" %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Apmeklējumi</a>
+      <a href="/briezi" {% if lapa == "briezi" %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14C6 13 4 9 5 3M14 14c4-1 6-5 5-11M5.5 8L3 6M18.5 8L21 6M7.5 11L8 7M16.5 11L16 7M10 14c0 4 .5 7 2 7s2-3 2-7z"/></svg>Brieži</a>
+      <a href="/kameras" {% if lapa == "kameras" %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="3.25"/><path d="M9 17h6"/></svg>Kameras</a>
+      <a href="/jautat-claude" {% if lapa == "claude" %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg>Jautā Claude</a>
+    </nav>
+    {% block sliedes_apaksa %}{% endblock %}
+  </div>
+
+  <div class="lapa">
+    <main id="saturs" tabindex="-1">
+      {% block saturs %}{% endblock %}
+    </main>
+    <footer class="kajene">Dati ir izdomāti. Attēli ir ilustrācijas. Kursa noslēguma darbs.</footer>
+  </div>
+</body>
+</html>

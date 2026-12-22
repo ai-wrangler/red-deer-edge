@@ -1,0 +1,42 @@
+{# Mazas daļas, ko lieto vairākas lapas. #}
+
+{# MI drošība: punkts, procenti un vārds. Ja ierakstīja cilvēks, MI drošības nav. #}
+{% macro drosiba(procenti) %}
+  {% if procenti is none %}
+    <span class="drosiba drosiba-cilveks">Ierakstīja cilvēks</span>
+  {% else %}
+    {% set vards = procenti|drosibas_vards %}
+    <span class="drosiba">
+      <svg class="punkts" viewBox="0 0 12 12" aria-hidden="true">
+        {% if vards == "augsta" %}<circle class="punkts-pilns" cx="6" cy="6" r="5"/>
+        {% elif vards == "vidēja" %}<circle class="punkts-aplis punkts-videjs" cx="6" cy="6" r="4.25"/><path class="punkts-puse" d="M6 1.75a4.25 4.25 0 0 0 0 8.5z"/>
+        {% else %}<circle class="punkts-aplis" cx="6" cy="6" r="4.25"/>{% endif %}
+      </svg>
+      <span class="mono">{{ procenti }} %</span> {{ vards }}
+    </span>
+  {% endif %}
+{% endmacro %}
+
+{# Lapas galva ar bultiņu atpakaļ. #}
+{% macro galva(virsraksts, adrese, uz) %}
+  <header class="galva galva-atpakal">
+    <a class="atpakal" href="{{ adrese }}" aria-label="Atpakaļ uz {{ uz }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1>{{ virsraksts }}</h1>
+    {{ caller() if caller else "" }}
+  </header>
+{% endmacro %}
+
+{# Kameru baterijas zaļajā sliedē (tikai datorā). #}
+{% macro baterijas(kameras) %}
+  <div class="sliedes-baterijas">
+    <p>Kameru baterijas</p>
+    <ul>
+      {% for k in kameras %}
+      <li {% if k.maina_bateriju %}class="tuksa"{% endif %}><span>{{ k.nosaukums }}</span><span class="mono">{{ k.baterija }} %</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endmacro %}
+
+{# 1 reize, 2 reizes, 11 reizes, 21 reize #}
+{% macro reizes(skaits) %}{{ skaits }} {{ "reize" if skaits % 10 == 1 and skaits % 100 != 11 else "reizes" }}{% endmacro %}

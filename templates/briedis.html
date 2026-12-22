@@ -1,0 +1,52 @@
+{% extends "pamats.html" %}
+{% import "dalas.html" as dalas %}
+{% block virsraksts %}Bullis Nr. {{ b.numurs }}{% endblock %}
+
+{% block saturs %}
+{% call dalas.galva("Bullis Nr. " ~ b.numurs, "/briezi", "briežu sarakstu") %}{% if b.seko %}<span class="zime zime-seko">Sekoju</span>{% endif %}{% endcall %}
+
+<div class="divas-kolonnas">
+  <figure class="kadrs">
+    <img src="{{ {'suga': 'staltbriedis', 'klase': b.klase, 'skaits': 1, 'bullis': b.numurs}|attels }}" alt="Bullis Nr. {{ b.numurs }}, ilustrācija" width="800" height="600">
+  </figure>
+
+  <div class="kolonna">
+    <dl class="isi-fakti">
+      <div><dt>Klase</dt><dd>{{ b.klase|lielais }}</dd></div>
+      <div><dt>Pirmoreiz</dt><dd class="mono">{{ b.pirmoreiz|datums }}</dd></div>
+      <div><dt>Redzēts</dt><dd>{{ dalas.reizes(b.skaits) }}</dd></div>
+    </dl>
+
+    <section class="kartite">
+      <div class="kartites-galva"><h2>Trofejas diapazons</h2><span class="mono">{{ b.cic_no }}–{{ b.cic_lidz }} CIC</span></div>
+      {# Skala: 130 punkti ir pie x = 5, 230 punkti pie x = 325, tātad viens punkts ir 3,2 vienības. #}
+      {% set no_x = 5 + ([b.cic_no, 130]|max - 130) * 3.2 %}
+      {% set lidz_x = 5 + ([b.cic_lidz, 230]|min - 130) * 3.2 %}
+      <svg class="skala" viewBox="0 0 330 74" role="img" aria-label="Skala no 130 līdz 230 CIC punktiem, buļļa diapazons no {{ b.cic_no }} līdz {{ b.cic_lidz }}. Bronza no 170, sudrabs no 190, zelts no 210.">
+        <rect class="skala-fons" x="5" y="16" width="320" height="16" rx="4"/>
+        {% for punkti, medala in [(170, "bronza"), (190, "sudrabs"), (210, "zelts")] %}
+        {% set x = 5 + (punkti - 130) * 3.2 %}
+        <path class="skala-atzime {{ medala }}" d="M{{ x }} 7v35"/>
+        <text class="skala-skaitlis" x="{{ x }}" y="55">{{ punkti }}</text>
+        <text class="skala-vards" x="{{ x }}" y="70">{{ medala }}</text>
+        {% endfor %}
+        <text class="skala-vards skala-sakums" x="5" y="55">130</text>
+        <text class="skala-vards skala-beigas" x="325" y="55">230</text>
+        <rect class="skala-diapazons" x="{{ no_x|round(1) }}" y="12" width="{{ (lidz_x - no_x)|round(1) }}" height="24" rx="5"/>
+      </svg>
+      <p class="padoms">Orientējošs diapazons, nevis medaļas spriedums.</p>
+    </section>
+
+    <section class="kartite">
+      <h2>Apmeklējumi</h2>
+      {% if b.apmeklejumi %}
+      <ul class="rindas">
+        {% for a in b.apmeklejumi %}
+        <li><a href="/apmeklejums/{{ a.id }}"><span>{{ a.vieta }}{% if a|jautajums %} <span class="zime zime-gaida">Jāpārbauda</span>{% endif %}</span><span class="mono">{{ a.laiks|laiks }}</span></a></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="padoms">Kamerās vēl nav redzēts.</p>{% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

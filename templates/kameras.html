@@ -1,0 +1,24 @@
+{% extends "pamats.html" %}
+{% import "dalas.html" as dalas %}
+{% block virsraksts %}Kameras{% endblock %}
+{% block sliedes_apaksa %}{{ dalas.baterijas(kameras) }}{% endblock %}
+
+{% block saturs %}
+<header class="galva"><h1>Kameras</h1></header>
+<ul class="kartites">
+  {% for k in kameras %}
+  <li class="kartite kameras-kartite">
+    <div class="kartites-galva"><h2>{{ k.nosaukums }}</h2><span class="mono">{{ k.kods }}</span></div>
+    {% if k.maina_bateriju %}<p class="bridinajums">Jāmaina baterija</p>{% endif %}
+    <dl class="fakti">
+      <div><dt>Baterija</dt><dd class="{% if k.maina_bateriju %}slikti{% endif %}">
+        <svg class="baterija" viewBox="0 0 60 14" aria-hidden="true"><rect class="baterija-fons" width="60" height="14" rx="3"/><rect class="baterija-limenis" width="{{ k.baterija * 0.6 }}" height="14" rx="3"/></svg>
+        <span class="mono">{{ k.baterija }} %</span></dd></div>
+      <div><dt>Signāls</dt><dd class="{% if k.signals == 'nav' %}slikti{% endif %}">{{ k.signals|lielais }}</dd></div>
+      <div><dt>Pēdējā saite</dt><dd class="mono">{% if k.pedeja_saite %}{{ k.pedeja_saite|laiks_iss }}{% else %}nav bijusi{% endif %}</dd></div>
+      <div><dt>Apmeklējumi</dt><dd><a href="/?kamera={{ k.kods }}">{{ k.skaits }}, skatīt visus</a></dd></div>
+    </dl>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

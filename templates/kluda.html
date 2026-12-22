@@ -1,0 +1,11 @@
+{% extends "pamats.html" %}
+{% block virsraksts %}{{ virsraksts }}{% endblock %}
+
+{% block saturs %}
+<div class="tukss">
+  <p class="kods mono">{{ kods }}</p>
+  <h1>{{ virsraksts }}</h1>
+  <p>{{ teksts }}</p>
+  <a class="poga poga-galvena" href="/">Uz apmeklējumu sarakstu</a>
+</div>
+{% endblock %}
