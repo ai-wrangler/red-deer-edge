@@ -1,0 +1,22 @@
+# Render Blueprint: viens bezmaksas tīmekļa serviss un viena bezmaksas Postgres datubāze.
+services:
+  - type: web
+    name: red-deer-edge
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /veseliba
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DATABASE_URL          # vērtību Render paņem no datubāzes, kodā tās nav
+        fromDatabase:
+          name: red-deer-edge-db
+          property: connectionString
+databases:
+  - name: red-deer-edge-db
+    plan: free
+    region: frankfurt
+    ipAllowList: []                # datubāzei no interneta piekļūt nevar, tikai no šī servisa
