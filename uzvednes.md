@@ -36,6 +36,7 @@ Galvenais aģents pats uzrakstīja datubāzi, sākumdatus un SQL vaicājumus. Ta
 - Atsevišķs pārbaudes skripts savā datorā un publicētajā adresē izgāja cauri prasībām O1–O5: lapas, filtri, nederīga forma, neesošas adreses un četri MCP rīki.
 - Serveri pārstartējot, pievienotais apmeklējums saglabājās. Pārtraucot savienojumu ar datubāzi, lapa parādīja saprotamu tekstu, nevis kļūdu.
 - Cits MI aģents projektu pārbaudīja no malas: noklonēja repozitoriju, izpildīja README soļus un salīdzināja MCP atbildes ar lapu. Pēc tā laboja meklēšanu un valodas kļūdas.
+- MCP serveris pievienots claude.ai kā savienotājs. Claude pareizi atbildēja uz visiem pieciem tabulas T2 jautājumiem; ekrānuzņēmumi ir mapē [docs/ekranuznemumi](docs/ekranuznemumi).
 - Visas lapas apskatītas telefona (390 × 844) un datora (1280 × 880) izmērā.
 
 ## MI kļūdas: kas bija nepareizi, kā to pamanīja un kā izlaboja
@@ -47,7 +48,7 @@ Galvenais aģents pats uzrakstīja datubāzi, sākumdatus un SQL vaicājumus. Ta
 | 3 | MCP serveri pievienojot saknes adresei `/`, tas pārtvertu visas nezināmās adreses, un lapa „nav atrasts” nekad neparādītos | Pārbaudot neesošu adresi izmēģinājumā | MCP adresi pievieno lietotnes maršrutiem: `app.router.routes.extend(...)` (`app/main.py`) |
 | 4 | Specifikācijā MI rakstīja, ka formā ir astoņi lauki. Zīmējumā to ir deviņi, jo datums un laiks ir atsevišķi | Salīdzinot tekstu ar formas zīmējumu | Izlaboja specifikāciju |
 | 5 | Meklējot „cūkas”, saraksts bija tukšs. MI meklēja pirmos piecus burtus, bet īsam vārdam tajos ietilpst arī galotne | To atklāja automātiskais tests `test_filtrs_sasaurina_sarakstu` | Funkcija `varda_sakums()` izlaiž pēdējos divus burtus (`app/vaicajumi.py`) |
-| 6 | Pēc šī labojuma, meklējot „RDE-01”, lapa rādīja visu trīs kameru apmeklējumus | Mēģinot paša rakstītās lietotāja pamācības piemēru | Vārdus ar cipariem meklē pilnus; pievienots tests |
+| 6 | Pēc šī labojuma, meklējot „RDE-01”, lapa rādīja visu trīs kameru apmeklējumus | Izmēģinot lietotāja pamācības piemēru | Vārdus ar cipariem meklē pilnus; pievienots tests |
 | 7 | Meklējot „āpsis”, atrada lapsu, jo „āps” ir vārda „lapsa” vidū | Pārbaudot dzīvniekus, kuru datos nav | Meklē tikai vārdu sākumos; pievienots tests |
 | 8 | Datorā uz pogas bija „Pievienotapmeklējumu” bez atstarpes, un planšetes izmērā attēls aizsedza daļu jautājuma | Apskatot ekrānuzņēmumus 1280 un 820 pikseļu platumā | Izlabota poga un kartītes izkārtojums (`static/stils.css`) |
 | 9 | Pirmajā slaidu variantā attēls bija tik augsts, ka teksts palika zem pogām | Automātiska izmēru pārbaude un ekrānuzņēmumi | Attēls ir zemāks, virsraksts blakus tam (`docs/prezentacija.html`) |

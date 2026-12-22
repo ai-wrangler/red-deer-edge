@@ -70,9 +70,9 @@ Kopā 15 minūtes. Dažas minūtes pirms sākuma atver lapu un vienreiz pajautā
 
 1. **Prezentācija**, 8 slaidi (4 minūtes).
 2. **Saraksts.** Ieraksti meklētājā „mezacuka” bez garumzīmēm, tad izvēlies filtru. Atver vienu apmeklējumu.
-3. **Jautā Claude:** „Kad un kur pēdējoreiz redzēts bullis Nr. 12?” Jābūt: Ozolu barotavā, laiks tāds pats kā lapā, kopā 2 apmeklējumi.
-4. **Pievieno apmeklējumu:** kamera Purva stiga, klase „Pieaudzis bullis”, bullis Nr. 12. Datums, laiks un suga staltbriedis formā jau ir. Pēc saglabāšanas lapa saka „Apmeklējums ir saglabāts.”
-5. **Jautā Claude vēlreiz to pašu.** Tagad jābūt: Purva stigā, jaunais laiks, kopā 3 apmeklējumi. Tas pierāda, ka Claude lasa tos pašus datus.
+3. **Jautā Claude:** „Kad un kur pēdējoreiz redzēts bullis Nr. 12?” Atbildei jāsakrīt ar buļļa kartīti lapā. Pēc pārbaudes 22. decembrī datos ir 3 apmeklējumi, pēdējais plkst. 19:17 Purva stigā.
+4. **Pievieno apmeklējumu:** kamera Meža pļava, klase „Pieaudzis bullis”, bullis Nr. 12. Datums, laiks un suga staltbriedis formā jau ir. Pēc saglabāšanas lapa saka „Apmeklējums ir saglabāts.”
+5. **Jautā Claude vēlreiz to pašu.** Tagad jābūt: Meža pļavā, jaunais laiks, kopā 4 apmeklējumi. Tas pierāda, ka Claude lasa tos pašus datus.
 6. **Kļūdas.** Atver formu, ieraksti skaitu 80 un rītdienas datumu. Serveris atbild „Skaitam jābūt veselam skaitlim no 1 līdz 50.” un „Laiks nevar būt nākotnē.” Pārējie lauki paliek aizpildīti.
 7. **Restarts**, ja pasniedzējs to prasa: Render panelī izvēlies „Manual Deploy”, tad „Restart service”, un parādi, ka jaunais apmeklējums ir vietā.
 

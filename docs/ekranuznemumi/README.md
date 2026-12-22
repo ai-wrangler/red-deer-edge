@@ -1,1 +1,1 @@
-Šeit glabā piecus MCP pārbaudes ekrānuzņēmumus: `1.png` līdz `5.png`. Faila numurs ir rindas numurs darba lapas tabulā T2.
+MCP pārbaudes ekrānuzņēmumi no claude.ai, 22.12.2026. Faila numurs ir rindas numurs darba lapas tabulā T2. Katrā attēlā redzams jautājums, izsauktais rīks un atbilde.
