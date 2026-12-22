@@ -28,7 +28,7 @@
     <div class="kludu-kopsavilkums" role="alert" tabindex="-1" data-kludas>
       <strong>Nav saglabāts{% if lauki %}: izlabo {{ lauki }} {{ "lauku" if lauki == 1 else "laukus" }}{% endif %}</strong>
       {% if kludas.visparigi %}<span>{{ kludas.visparigi }}</span>{% endif %}
-      <span>Pārējās vērtības ir saglabājušās formā.</span>
+      <span>{{ "Pārējās vērtības" if lauki else "Vērtības" }} ir saglabājušās formā.</span>
     </div>
     {% endif %}
 

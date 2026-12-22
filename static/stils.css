@@ -61,7 +61,7 @@ main:focus { outline: none; }
 .saite { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 .zime { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); font-size: 13px; white-space: nowrap; }
-.zime-gaida { background: var(--attn-bg); color: var(--attn-ink); font-weight: 600; }
+.zime-gaida { background: var(--attn-bg); color: var(--attn-ink); font-weight: 600; text-decoration: none; }
 .zime-seko { color: var(--primary); font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 600; }
 
 /* ---------- Izkārtojums telefonā: cilnes apakšā ---------- */
@@ -73,7 +73,7 @@ main:focus { outline: none; }
 .cilnes a[aria-current] { color: var(--primary); font-weight: 600; }
 .cilnes svg, .atpakal svg, .mekle svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .cilnes a[aria-current] svg { stroke-width: 2.1; }
-.kajene { padding: 20px 0 16px; color: var(--ink-2); font-size: 14px; }
+.kajene { padding: 20px 0 16px; color: var(--ink-2); font-size: 13px; text-wrap: balance; }
 
 .galva { display: flex; align-items: center; gap: 12px; padding: 12px 0 10px; }
 .galva h1 { flex: 1; min-width: 0; }
@@ -88,6 +88,7 @@ main:focus { outline: none; }
 .skaitli strong { display: block; color: var(--ink); font: 600 24px/1.1 "Barlow Semi Condensed", system-ui, sans-serif; }
 .skaitli .gaida { background: var(--attn-bg); color: var(--attn-ink); }
 .skaitli .gaida strong { color: var(--attn); }
+.skaitli .slikti { font-weight: 400; }
 .skaitli .slikti strong { color: var(--crit); }
 
 .filtri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; margin-bottom: 10px; }
@@ -114,11 +115,12 @@ select { appearance: none; -webkit-appearance: none; border-radius: 8px; backgro
 .nosaukums::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }  /* spiežama ir visa kartīte */
 .nosaukums:focus-visible { outline: none; }
 .nosaukums:focus-visible::after { outline: 3px solid var(--primary); outline-offset: -3px; }
+.apmeklejumi tbody tr::before { content: ""; order: 1; flex: 0 0 100%; margin-top: -3px; }  /* drošība un statuss vienmēr sākas jaunā rindā */
 .vieta, .laiks { color: var(--ink-2); font-size: 15px; }
 .vieta::after { content: ","; }
 .apmeklejumi .laiks { flex: 1 0 auto; font-size: 14px; }
-.mi { font-size: 14.5px; }
-.statuss { margin-left: auto; }
+.mi { order: 2; font-size: 14.5px; }
+.statuss { order: 2; margin-left: auto; }
 .strips { order: 9; flex: 0 0 calc(100% + 130px); display: flex; justify-content: space-between; gap: 12px; margin: 6px -10px -8px -120px; padding: 10px 12px; background: var(--attn-bg); color: var(--attn-ink); font-size: 15px; font-weight: 600; }
 
 .drosiba { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -185,7 +187,7 @@ main > .tukss:first-child { margin-top: 24px; }
 .briezu-kartite > div { flex: 1; min-width: 0; }
 .briezu-kartite h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; }
 .briezu-kartite p { margin-top: 2px; color: var(--ink-2); font-size: 14.5px; }
-.briezu-kartite .mono { font-size: 13.5px; }
+.briezu-kartite .mono { font-size: 13.5px; white-space: nowrap; }
 .kameras-kartite .fakti { padding: 0; }
 .kameras-kartite .fakti dd { display: flex; align-items: center; gap: 10px; }
 .bridinajums { margin-top: 8px; padding: 8px 12px; border: 1.5px solid var(--crit); border-radius: 8px; color: var(--crit); font-weight: 600; }
@@ -206,6 +208,7 @@ main > .tukss:first-child { margin-top: 24px; }
 .lauks [aria-invalid] { border: 2px solid var(--crit); }
 .kluda { margin-top: 5px; color: var(--crit); font-size: 15px; }
 .kludu-kopsavilkums { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--crit); border-radius: 8px; background: var(--surface); }
+.kludu-kopsavilkums:focus { outline: none; }
 .kludu-kopsavilkums strong { color: var(--crit); }
 .kludu-kopsavilkums span { color: var(--ink-2); font-size: 15px; }
 .forma-pogas { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
@@ -216,10 +219,10 @@ main > .tukss:first-child { margin-top: 24px; }
 .jautat h2 { margin-bottom: 8px; }
 .adrese { padding: 14px; border-radius: 12px; background: var(--rail); color: var(--rail-ink); }
 .adrese h2 { margin: 0; color: var(--rail-ink-2); font: 400 15px/1.35 "IBM Plex Sans", system-ui, sans-serif; }
-.adrese code { display: block; margin: 4px 0 0; font: 400 15px/1.45 "IBM Plex Mono", ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.adrese code { display: block; margin: 4px 0 0; font: 400 14px/1.45 "IBM Plex Mono", ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 .adrese .poga { width: 100%; margin-top: 12px; border-color: transparent; background: var(--rail-on); color: var(--rail-on-ink); }
-.soli { display: grid; gap: 6px; padding-left: 24px; }
-.soli a { overflow-wrap: anywhere; }
+.soli { display: grid; gap: 6px; padding-left: 22px; font-size: 16px; }
+.soli a, .jautajums p a { padding: 12px 0; overflow-wrap: anywhere; }  /* lielāks laukums pirkstam */
 .paraugi { display: grid; gap: 6px; }
 .paraugi li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 0 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
 .paraugi span { padding: 8px 0; }
@@ -228,6 +231,9 @@ main > .tukss:first-child { margin-top: 24px; }
 .riki div { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .riki dt { flex: 0 0 204px; font-size: 14px; }
 .riki dd { color: var(--ink-2); font-size: 15px; }
+
+/* Ļoti šaurā ekrānā filtri ir divās rindās. */
+@media (max-width: 359px) { .filtri select { grid-column: span 2; } }
 
 /* Telefonā formai ciļņu vietā ir pogas „Atcelt” un „Saglabāt”. */
 @media (max-width: 899px) {
@@ -243,7 +249,7 @@ main > .tukss:first-child { margin-top: 24px; }
   h1 { font-size: 32px; }
 
   .sliede { inset: 0 auto 0 0; width: 221px; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px; overflow-y: auto; border: 0; background: var(--rail); color: var(--rail-ink); }
-  .zimols { display: block; padding: 0 12px; color: inherit; font: 600 26px/1.1 "Barlow Semi Condensed", system-ui, sans-serif; text-decoration: none; }
+  .zimols { display: block; margin: -8px 0; padding: 8px 12px; color: inherit; font: 600 26px/1.1 "Barlow Semi Condensed", system-ui, sans-serif; text-decoration: none; }
   .cilnes { display: flex; flex-direction: column; gap: 4px; padding: 0; }
   .cilnes a { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 12px; color: inherit; font-size: 16px; }
   .cilnes a:hover { background: rgb(255 255 255 / .1); }
@@ -257,7 +263,7 @@ main > .tukss:first-child { margin-top: 24px; }
 
   .lapa { max-width: none; margin: 0 0 0 221px; padding: 24px 32px; }
   main, .kajene { max-width: 1120px; }
-  .kajene { padding: 16px 0 0; }
+  .kajene { padding: 16px 0 0; font-size: 14px; }
   .galva { padding: 0 0 16px; }
 
   .saraksta-galva { gap: 20px; }
@@ -277,12 +283,14 @@ main > .tukss:first-child { margin-top: 24px; }
   .apmeklejumi { display: table; table-layout: fixed; border-collapse: collapse; overflow: hidden; border-radius: 12px; background: var(--surface); font-size: 16px; }
   .apmeklejumi thead { position: static; display: table-header-group; clip-path: none; }
   .apmeklejumi tbody { display: table-row-group; }
-  .apmeklejumi tbody tr { display: table-row; border-top: 1px solid var(--rule); }
+  .apmeklejumi tbody tr { position: static; display: table-row; border-top: 1px solid var(--rule); }
   .apmeklejumi tbody tr:hover { background: var(--surface-2); }
+  .apmeklejumi tbody tr::before { content: none; }
   .apmeklejumi thead th { padding: 10px 14px; color: var(--ink-2); font-size: 14px; font-weight: 500; }
   .apmeklejumi thead th:nth-child(1) { width: 36%; } .apmeklejumi thead th:nth-child(2) { width: 17%; }
   .apmeklejumi thead th:nth-child(3) { width: 18%; } .apmeklejumi thead th:nth-child(4) { width: 16%; } .apmeklejumi thead th:nth-child(5) { width: 13%; }
   .apmeklejumi tbody th, .apmeklejumi tbody td { display: table-cell; padding: 8px 14px; vertical-align: middle; color: var(--ink); font-size: 16px; }
+  .apmeklejumi tbody th { position: relative; }               /* spiežama ir pirmā šūna, nevis visa rinda */
   .apmeklejumi tbody .laiks { font-size: 14.5px; }
   .dzivnieks { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-content: center; align-items: center; column-gap: 14px; min-height: 48px; }
   .apmeklejumi img { position: static; grid-row: 1 / 3; width: 72px; height: 48px; border-radius: 6px; }

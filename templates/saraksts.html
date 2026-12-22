@@ -6,7 +6,7 @@
 {% block saturs %}
 <header class="galva saraksta-galva">
   <h1>Apmeklējumi</h1>
-  <a class="poga poga-galvena" href="/apmeklejums/jauns">Pievienot<span class="tikai-dators"> apmeklējumu</span></a>
+  <a class="poga poga-galvena" href="/apmeklejums/jauns">Pievienot<span class="tikai-dators">&nbsp;apmeklējumu</span></a>
   <ul class="skaitli">
     <li><strong>{{ skaitli.diena }}</strong> pēdējās 24 h</li>
     <li {% if skaitli.japarbauda %}class="gaida"{% endif %}><strong>{{ skaitli.japarbauda }}</strong> jāpārbauda</li>
@@ -64,7 +64,7 @@
       <td class="vieta">{{ a.vieta }}</td>
       <td class="laiks mono">{{ a.laiks|laiks_iss }}</td>
       <td class="mi">{{ dalas.drosiba(a.drosiba) }}</td>
-      <td class="statuss"><span class="zime {% if a|jautajums %}zime-gaida{% endif %}">{{ STATUSU_NOSAUKUMI[a.statuss] }}</span></td>
+      <td class="statuss">{% if a|jautajums %}<a class="zime zime-gaida" href="/apmeklejums/{{ a.id }}">{{ STATUSU_NOSAUKUMI[a.statuss] }}</a>{% else %}<span class="zime">{{ STATUSU_NOSAUKUMI[a.statuss] }}</span>{% endif %}</td>
     </tr>
     {% endfor %}
   </tbody>
